@@ -1,0 +1,32 @@
+.bigslide{
+  
+    margin-top:20px;
+    width:100vw;
+  
+    display: block;
+   
+    gap:10px;
+
+    h3{
+        font-size: 48px;
+        font-weight: 700;
+        color:grey;
+        text-align: center;
+    }
+
+    .content{
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        gap:20px;
+        i{
+            font-size: 50px;
+            color:grey
+        }
+
+    }
+
+}
+
+
+

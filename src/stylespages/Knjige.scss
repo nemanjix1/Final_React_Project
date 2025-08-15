@@ -1,0 +1,90 @@
+.knjige-kontainer{
+    width:100vw;
+  
+    display:flex;
+    flex-wrap: wrap;
+    gap:20px;
+    justify-content: center;
+    .knjiga-proizvod{
+      
+        width:250px;
+        height: 350px;
+        display:flex;
+        flex-direction: column;
+        justify-content:center;
+        align-items: center;
+        img{
+            width:70%;
+            height:70% ;
+            background-size: cover;
+
+        }
+        h3,p{
+            font-size: 16px;
+            text-align: center;
+        }
+
+    }
+   
+}
+
+ .pagination{
+        width:100vw;
+       height: 10vh;;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap:10px;
+        button{
+            width:40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+           
+            font-size: 32px;
+            &:hover{
+                transform:scale(1.05)
+            }
+            &.active{
+                background-color: blue;
+            }
+        }
+      
+        }
+
+
+    @media(max-width:860px){
+        .knjige-kontainer{
+            .knjiga-proizvod{
+                width:200px;
+                height: 250px;
+            }
+            h3,p{
+                font-size: 12px;
+            }
+                        
+        }    
+    }
+        @media(max-width:500px){
+        .knjige-kontainer{
+            .knjiga-proizvod{
+                width:175px;
+                height: 200px;
+            }
+            h3,p{
+                font-size: 8px;
+            }
+                        
+        }  
+        .pagination{
+            button{
+                   width:30px;
+                   height: 30px;
+                   font-size: 20px;
+            }
+         
+        }  
+    }
+    

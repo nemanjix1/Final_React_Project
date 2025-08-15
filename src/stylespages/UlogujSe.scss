@@ -1,0 +1,99 @@
+.ulogujse{
+   
+    width:100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap:30px;
+    margin:10px;
+    h2{
+        font-size: 32px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+ 
+    form{
+        width:30%;
+        height: 70%;;
+        display: flex;
+        flex-direction: column;
+        gap:30px;
+        
+        label{
+            font-size: 20px;
+            color:grey;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        input{
+         
+            padding:15px 30px;
+            color:black;
+            font-size: 16px;
+            
+        }
+        .error{
+            font-size: 12px;
+            color:red
+        }
+        button{
+            padding:30px;
+            border-radius: 10px;
+            font-size: 24px;
+            color:blue;
+            &:hover{
+                transform: scale(1.1)
+            }
+
+        }
+    }
+}
+
+@media(max-width:750px){
+    .ulogujse{
+        h2{
+            font-size: 24px;
+        }
+        form{
+            width:60%;
+            label{
+                font-size: 16px;
+            }
+            input{
+                padding:10px 15px;
+                font-size: 12px ;
+            }
+            button{
+                padding:15px;
+                font-size: 16px;
+            }
+            
+        }
+    }
+
+}
+@media(max-width:500px){
+    .ulogujse{
+        h2{
+            font-size:16px;
+        }
+        form{
+            width:60%;
+            label{
+                font-size: 12px;
+            }
+            input{
+                padding:5px 10px;
+                font-size: 8px ;
+            }
+            button{
+                padding:10px;
+                font-size: 12px;
+            }
+            
+        }
+    }
+
+}

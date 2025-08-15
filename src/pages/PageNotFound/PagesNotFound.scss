@@ -1,0 +1,27 @@
+.pagenotfound-container{
+    width:100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap:20px;
+    h2{
+        font-size: 36px;
+    }
+    p{
+        font-size: 32px;
+        font-weight: 700;
+        color:grey
+    }
+}
+@media(max-width:500px){
+    .pagenotfound-container{
+        h2{
+            font-size: 24px;
+        }
+        p{
+            font-size: 20px;
+        }
+    }
+}

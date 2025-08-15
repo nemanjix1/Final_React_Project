@@ -1,0 +1,48 @@
+.navbar {
+  width: 100%;
+  padding: 20px;
+ 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-y: hidden;
+
+  .firstRow {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .secondRow {
+    width: 100%;
+    padding: 20px 0;
+  }
+}
+
+@media (max-width: 750px) {
+  .navbar {
+    padding: 0;
+    border: none;
+   // height: auto;
+    gap: 0;
+
+    .firstRow {
+      padding: 10px 20px;
+      border-bottom: 1px solid green;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .secondRow {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+    }
+  }
+}

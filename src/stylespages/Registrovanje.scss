@@ -1,0 +1,115 @@
+.registrovanje {
+  padding: 10px;
+
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  form {
+   
+    width: 100%;
+    height: 80%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; 
+    align-items: center;
+
+    label {
+      font-size: 24px;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    input {
+        width:70%;
+      padding: 10px 20px;
+      font-size: 20px;
+    
+    }
+    .error{
+        font-size: 16px;
+        color:red;
+    }
+
+    button {
+      padding: 20px 40px;
+      cursor: pointer; 
+      button:32px;
+      text-transform: uppercase;
+
+    }
+  }
+}
+
+
+
+@media(max-width:1000px){
+    .registrovanje{
+        h2{
+            font-size:24px
+        }
+      form{
+        label{
+            font-size: 20px;
+        }
+        input{
+            font-size: 16px;
+        }
+        button{
+            padding:15px 30px;
+            font-size: 24px;
+        }
+      }  
+    }
+}
+
+@media(max-width:750px){
+    .registrovanje{
+        h2{
+            font-size:20px
+        }
+      form{
+        label{
+           
+            font-size: 16px;
+        }
+        input{
+            font-size: 12px;
+        }
+        button{
+            padding:10px 20px;
+            font-size: 20px;
+        }
+      }  
+    }
+}
+
+
+@media(max-width:500px){
+    .registrovanje{
+        h2{
+            font-size:16px
+        }
+      form{
+        label{
+            font-size: 12px;
+        }
+        input{
+            font-size: 8px;
+        }
+        button{
+
+            font-size: 16px;
+        }
+      }  
+    }
+}
