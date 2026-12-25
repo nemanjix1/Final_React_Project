@@ -1,0 +1,40 @@
+{
+  "files": {
+    "main.css": "/static/css/main.b17ce6e4.css",
+    "main.js": "/static/js/main.46710345.js",
+    "static/js/453.96453769.chunk.js": "/static/js/453.96453769.chunk.js",
+    "static/media/fa-solid-900.woff2": "/static/media/fa-solid-900.f54756da1f3d1b88887f.woff2",
+    "static/media/fa-brands-400.woff2": "/static/media/fa-brands-400.1f6bad931d92a0a52c45.woff2",
+    "static/media/harry3.jpg": "/static/media/harry3.e6e0b99eb3d0d6fbbb01.jpg",
+    "static/media/onepiece23.jpg": "/static/media/onepiece23.4a1e68f47031ab0a45d3.jpg",
+    "static/media/onepiece60.jpg": "/static/media/onepiece60.1b559c5e976050c3888a.jpg",
+    "static/media/Braca.jpg": "/static/media/Braca.98727cc000c5ab6d2ee4.jpg",
+    "static/media/Supermen.jpg": "/static/media/Supermen.8d5b74c65554a8744868.jpg",
+    "static/media/sea1.jpg": "/static/media/sea1.8ffa43f07fe51e5c4ac4.jpg",
+    "static/media/YugiOh.jpg": "/static/media/YugiOh.fb462239276a7a8b9390.jpg",
+    "static/media/fa-regular-400.woff2": "/static/media/fa-regular-400.5632c43107f4d3fa4806.woff2",
+    "static/media/sajam.jpg": "/static/media/sajam.4be4af1c539a33962852.jpg",
+    "static/media/Nusic.jpg": "/static/media/Nusic.e6ba9d83761b2443f209.jpg",
+    "static/media/Copic.jpg": "/static/media/Copic.b3a70f573dca6f1e1b3e.jpg",
+    "static/media/mange.jpg": "/static/media/mange.6686256a7a367efd9b95.jpg",
+    "static/media/asterix.jpg": "/static/media/asterix.787ef02d3b6cbc0954ff.jpg",
+    "static/media/alanford54.jpg": "/static/media/alanford54.378a544785c687cfe044.jpg",
+    "static/media/bookdiscount.jpg": "/static/media/bookdiscount.cf2296da015208d73f01.jpg",
+    "static/media/Dine.jpg": "/static/media/Dine.0488e997566c413f1e79.jpg",
+    "static/media/anakar.jpg": "/static/media/anakar.8d54c177c3703ba22e3a.jpg",
+    "static/media/zoro.jpg": "/static/media/zoro.213efdcb4673212aecf7.jpg",
+    "static/media/jujutsu3.jpg": "/static/media/jujutsu3.70c6c713556c06e716f2.jpg",
+    "static/media/OnePieceCard.jpg": "/static/media/OnePieceCard.fb27c05c1876f3250057.jpg",
+    "static/media/js.jpg": "/static/media/js.cabcdedc5972cd63ebf4.jpg",
+    "static/media/js1.jpg": "/static/media/js1.bcd622499646cc903bfc.jpg",
+    "static/media/fa-v4compatibility.woff2": "/static/media/fa-v4compatibility.24fc9d217708cb3f0362.woff2",
+    "index.html": "/index.html",
+    "main.b17ce6e4.css.map": "/static/css/main.b17ce6e4.css.map",
+    "main.46710345.js.map": "/static/js/main.46710345.js.map",
+    "453.96453769.chunk.js.map": "/static/js/453.96453769.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b17ce6e4.css",
+    "static/js/main.46710345.js"
+  ]
+}

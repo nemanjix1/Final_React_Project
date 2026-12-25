@@ -1,0 +1,333 @@
+# BookDreams · Teorija za ponavljanje
+
+**Faza 0.** Ovo je sažetak obrađenog gradiva. Za brzo ponavljanje izaberi jednu temu, predvidi rezultat primera i tek onda pročitaj objašnjenje.
+
+[JavaScript](#js) · [React](#react) · [Stanje](#state) · [Pretraga](#search) · [Rutiranje](#routes) · [SCSS](#scss) · [Pokretanje](#build) · [Testiranje](#tests) · [Greške iz projekta](#debug)
+
+<a id="js"></a>
+## 1. JavaScript — od vrednosti do poziva funkcije
+
+### Promenljive, tipovi i uslovi
+
+- `const` sprečava novu dodelu istoj promenljivoj. Sadržaj objekta ili niza i dalje može da se menja. `let` dozvoljava novu dodelu. Obe deklaracije važe unutar bloka u kojem su napisane.
+- `"20"` je string (tekst), `20` je number (broj), a `false` je boolean (logička vrednost). `undefined` često znači da vrednost nije dodeljena. `null` obično koristimo za namerno odsustvo vrednosti.
+- Za logičke vrednosti `&&` zahteva oba uslova, `||` bar jedan, a `!` obrće istinitost. JavaScript preskače desnu stranu kada leva već određuje ishod. `??` daje rezervnu vrednost samo za `null` i `undefined`, pa čuva `0`.
+- **Truthy i falsy** opisuju kako se vrednost ponaša u uslovu. `false`, `0`, `""`, `null`, `undefined` i `NaN` su falsy. Neprazan string `"false"`, prazan niz i prazan objekat su truthy.
+- `if (uslov) { ... } else { ... }` bira blok naredbi. Ternarni izraz `uslov ? a : b` bira vrednost, pa ga možemo staviti u JSX.
+
+### Funkcija, povratna vrednost i ispis
+
+```js
+function getPoints() {
+  console.log(10);
+  return 50;
+}
+
+const a = getPoints;
+const b = getPoints();
+console.log(a());
+console.log(b);
+```
+
+| Korak | Šta se dešava | Novi ispis |
+|---|---|---|
+| `const a = getPoints` | Čuvamo referencu na funkciju. | Nema ispisa |
+| `const b = getPoints()` | Funkcija se izvršava i vraća 50. | 10 |
+| `console.log(a())` | Prvo se izvršava funkcija, zatim se ispisuje rezultat. | 10 pa 50 |
+| `console.log(b)` | Čitamo sačuvani broj. | 50 |
+
+`return` završava poziv funkcije i vraća vrednost pozivaocu. Naredbe odmah iza bezuslovnog `return` u istom bloku su nedostižne. Funkcija koja stigne do kraja bez povratne vrednosti vraća `undefined`, slično Pythonovom `None`. `console.log` služi za ispis, kao `print` u Pythonu. Poziv `b()` iz primera izazvao bi `TypeError` jer je `b` broj.
+
+**Arrow function** je kraći zapis funkcije. Izraz iza strelice vraća se automatski. U bloku sa vitičastim zagradama sami pišemo `return`.
+
+```js
+const double = n => n * 2;
+const triple = n => {
+  return n * 3;
+};
+console.log(double(4), triple(4)); // 8 12
+```
+
+### Poređenje i automatska konverzija tipova
+
+| Izraz | Rezultat | Razlog |
+|---|---|---|
+| `'6' === 6` | false | Stroga jednakost razlikuje tipove. |
+| `'6' == 6` | true | U ovom slučaju string se pretvara u broj. |
+| `'10' < 8` | false | Porede se brojevi 10 i 8. |
+| `'10' < '8'` | true | Poređenje tekstova počinje znakovima 1 i 8. |
+| `'5' + 1` | `'51'` | Operator + ovde spaja tekst. |
+
+[Type Coercion — detaljna lekcija](za-obnovu/0.3C-type-coercion/lekcija.md). U katalogu proveri tip ID-ja. Za računanje cene praktičnije je držati iznos kao broj, a valutu dodati pri prikazu.
+
+### Nizovi i tekst
+
+Za `const n = [10, 20, 30]` važe sledeći primeri.
+
+| Izraz | Rezultat | Namena |
+|---|---|---|
+| `n.map(x => x * 2)` | [20, 40, 60] | Transformiše svaki element. |
+| `n.filter(x => x > 10)` | [20, 30] | Zadržava elemente koji prolaze uslov. |
+| `n.find(x => x > 10)` | 20 | Prvi pogodak ili `undefined`. |
+| `n.some(x => x > 10)` | true | Proverava postoji li bar jedan pogodak. |
+| `n.slice(0, 2)` | [10, 20] | Izdvaja deo do isključive gornje granice. |
+| `n.reduce((sum, x) => sum + x, 0)` | 60 | Počinje od 0 i sabira redom. |
+| `n.includes(20)` | true | Proverava prisustvo elementa. |
+
+Indeksi počinju od 0. `length` daje broj elemenata. Za stranicu broj 2 sa 8 proizvoda `slice(8, 16)` uzima proizvode od devetog do šesnaestog. `Math.ceil(17 / 8)` daje 3 stranice.
+
+<a id="react"></a>
+## 2. React — komponente, JSX i props
+
+[Ulazni HTML](../public/index.html) sadrži element sa `id="root"`. [index.js](../src/index.js) pronalazi taj element, pravi React koren pomoću `createRoot` i prikazuje `App` unutar `BrowserRouter`. **DOM** je struktura elemenata stranice kojom upravlja browser. ID treba da bude jedinstven, a istu klasu može imati više elemenata.
+
+Komponenta je ovde funkcija čije ime počinje velikim slovom i koja vraća opis prikaza. **JSX** omogućava da u JavaScriptu zapišemo elemente, a unutar `{}` umetnemo izraze.
+
+```jsx
+function Badge({ name, active }) {
+  return <p>{name} — {active ? 'Na vezi' : 'Odsutan'}</p>;
+}
+
+export default function App() {
+  return <Badge name="Ana" active={false} />;
+}
+```
+
+- `App` je roditelj, `Badge` je dete. **Props** su ulazi komponente. Levo u `active={false}` stoji naziv prop-a, desno vrednost. `active="false"` bi bio neprazan string.
+- `{ name, active }` u parametrima je **destructuring**, izdvajanje svojstava iz objekta. Bez njega bismo pisali `props.name` i `props.active`. U nizu `[count, setCount]` izdvajanje zavisi od pozicije.
+- `export default` omogućava podrazumevani import poput `import Badge from './Badge'` ako taj fajl podrazumevano izvozi Badge. Za imenovani izvoz koristimo `import { useState } from 'react'`.
+- Susedne JSX elemente u jednom izrazu grupišemo pomoću Fragmenta `<>...</>` ili HTML elementa kada nam treba omotač za raspored. Jednom elementu dodatni Fragment nije potreban.
+- Koristimo `className`, `htmlFor`, `onClick`, zatvaramo oznake i pišemo komentare kao `{/* komentar */}` unutar JSX-a. Za prikaz liste kroz `map` biramo stabilan `key`, npr. ID proizvoda.
+
+[Student](0.2B-student/README.md) · [Svetlo](0.2C-svetlo/README.md)
+
+<a id="state"></a>
+## 3. Stanje, funkcije i odgovornosti
+
+**Hook** je funkcija poput `useState` kojom komponenta koristi React mogućnosti. `useState` i `useEffect` pozivamo na vrhu komponente ili sopstvenog hooka, van uslova i petlji.
+
+```jsx
+import { useState } from 'react';
+
+function Score({ points, onAdd }) {
+  return <button onClick={onAdd}>Poeni {points}</button>;
+}
+
+export default function Game() {
+  const [points, setPoints] = useState(0);
+  const addPoint = () => setPoints(prev => prev + 1);
+  return <Score points={points} onAdd={addPoint} />;
+}
+```
+
+1. `useState(0)` postavlja početak na 0. React pamti stanje instance dok ista komponenta ostaje na istom mestu u stablu sa istim ključem.
+2. `onAdd={addPoint}` prosleđuje referencu. **Callback** je funkcija koju drugi deo programa može naknadno da pozove.
+3. `onClick={onAdd}` povezuje funkciju sa klikom. `onClick={onAdd()}` bi je pozvao tokom renderovanja i mogao da izazove petlju ažuriranja.
+4. Klik poziva funkciju. Setter traži ažuriranje stanja. Pri novom renderovanju React ponovo poziva komponentu, pa dete dobija novu vrednost. Browser ne učitava ceo dokument ponovo.
+5. Lokalni `let points = 0` bi se ponovo inicijalizovao pri svakom renderovanju. Sama promena obične promenljive ne zakazuje renderovanje.
+
+### Snapshot, batching i functional updater
+
+**Snapshot** je vrednost stanja dostupna konkretnom renderovanju. **Batching** je grupisanje ažuriranja. U istom kliku `count` ostaje isti u toj funkciji. **Functional updater** dobija prethodni rezultat iz reda ažuriranja.
+
+Za početni `count = 10` prati jedan klik.
+
+| Zahtev | Vrednost u redu |
+|---|---|
+| `setCount(count + 5)` | 15 |
+| `setCount(prev => prev * 2)` | 30 |
+| `setCount(count + 1)` | 11, jer izraz koristi 10 iz tog renderovanja |
+
+Setter vraća `undefined`. Izračunavanje nove vrednosti pripada updater funkciji. Ako handler klika ima parametar `e`, on prima događaj. Unutrašnji `prev` dobija stanje. Isto ime za oba parametra zaklanja spoljno ime i otežava čitanje.
+
+### Kako odlučiti šta pamtiti?
+
+| Primer korpe | Gde pripada | Zašto |
+|---|---|---|
+| Izabrana količina | State roditelja | Korisnik je menja i utiče na više delova prikaza. |
+| Lager i jedinična cena | Konstante u ovoj vežbi | Zadati su unapred. U prodavnici ih određuje server. |
+| Ukupna cena | Izvedena vrednost | Količina puta cena. |
+| Koliko još može da doda | Izvedena vrednost | Lager umanjen za izabranu količinu. |
+
+**Derived state** označava podatak izveden iz postojećih vrednosti. Jednostavan zbir ili proizvod izračunaj tokom renderovanja. Dodatno stanje bi moralo da se održava usklađenim.
+
+**Immutability** znači da prethodno stanje ostaje netaknuto. Za dodavanje u niz koristi se novi niz `[...items, item]`, za uklanjanje `filter`, a za ažuriranje objekta kopija sa promenjenim svojstvom. Spread `...` pravi plitku kopiju.
+
+**Clamping** ograničava vrednost. `Math.min(95 + 10, 100)` daje 100, a `Math.max(5 - 10, 0)` daje 0. `disabled` kontroliše dostupnost dugmeta. Uslov `volume === 100` sam ne sprečava skok sa 95 na 105. Čuvaj granicu na jednom mestu i koristi je u računanju i prikazu.
+
+[Temperatura](0.1C-temperatura/README.md) · [SaveButton](0.2D-save-button/README.md) · [Brojač](0.2E-brojac/README.md) · [Zvuk pre i posle izmene](0.2F-zvuk/README.md) · [Korpa](0.2K-korpa/README.md)
+
+<a id="search"></a>
+## 4. Događaji i tok pretrage u BookDreams
+
+**Event handler** je funkcija koja obrađuje događaj. Za tekstualno polje `onChange` reaguje na izmenu sadržaja. `e` je React objekat događaja, `e.target` element na kom je promena nastala, a `e.target.value` ceo trenutni tekst. Posle unosa N, i, š čita se `"N"`, `"Ni"`, `"Niš"`. Brisanje takođe menja vrednost.
+
+**Controlled input** je polje čiju prikazanu vrednost određuje React preko `value`. Ako odgovarajuće stanje ostane prazno, React će posle unosa vratiti prazno polje.
+
+```text
+App prosleđuje setSearchTerm kao onSearch → NavBar → SearchBar
+                                                        ↓
+                                               handleChange(e)
+                                               ↙             ↘
+                                lokalni setSearchTerm       onSearch
+                                          ↓                     ↓
+                                  tekst u polju          stanje u App
+                                                                ↓
+                                                     Naslovna na ruti /
+```
+
+Isto ime u dve komponente ne povezuje njihova stanja. U [SearchBar.jsx](../src/components/SearchBar/SearchBar.jsx) dva poziva ručno usklađuju tekst. [NavBar](../src/components/NavBar/NavBar.jsx) samo prosleđuje funkciju. To je primer **prop drillinga**, prosleđivanja kroz posrednika. Jedan posrednik sam po sebi nije razlog za Context.
+
+| Poziv nakon prvog unosa S | Polje | Upit u App |
+|---|---|---|
+| Samo lokalni setter | S | Prazan |
+| Samo onSearch | Prazno | S |
+| Oba | S | S |
+
+**Single source of truth** znači da za istu informaciju postoji jedno merodavno mesto. Dva stanja mogu da se raziđu ako se ažurira samo jedno, recimo pri brisanju pretrage.
+
+### Zašto „Sap“ ne nalazi „Sapiens“?
+
+U [Naslovna.jsx](../src/pages/Naslovna.jsx) `toLowerCase()` svodi tekst na mala slova. `split(' ')` deli naslov i žanr po razmaku. Upit ostaje jedan string. `join('')` bi spojio elemente niza bez separatora.
+
+```js
+const title = 'Hari Poter';
+const words = title.toLowerCase().split(' ');
+console.log(words);                       // ['hari', 'poter']
+console.log(title.includes('Har'));       // true
+console.log(words.includes('har'));       // false
+console.log(words.includes('hari'));      // true
+console.log(words.includes('hari poter')); // false
+```
+
+`String.includes` pronalazi deo teksta. `Array.includes` traži ceo element. Razmak na početku ili kraju upita ostaje deo upita ako se ne ukloni. Kod filtera `return true` zadržava trenutni proizvod i nastavlja obradu sledećeg.
+
+| Unos | Početna prema pročitanom kodu | Katalog /knjige |
+|---|---|---|
+| Sap | Nema poklapanja sa Sapiens | Lista ostaje ista |
+| Sapiens | Pronalazi naslov | Lista ostaje ista |
+| Hari Poter | Dve odvojene reči ne odgovaraju jednom elementu | Lista ostaje ista |
+| FANTASY | Može da se poklopi sa žanrom zbog malih slova i operatora OR | Lista ostaje ista |
+
+[Knjige.jsx](../src/pages/Knjige.jsx) dobija listu knjiga nezavisno od upita. Ako preko linka pređemo na početnu, [App](../src/App.jsx) ostaje montiran i predaje sačuvani upit početnoj. Osvežavanje celog dokumenta ponovo inicijalizuje stanje. Prazan upit vraća preporuke. Za prazan niz rezultata [ProductPages](../src/pages/ProductPages/ProductPages.jsx) trenutno koristi prikaz 404. Korisniku bi više pomogla posebna poruka za praznu pretragu.
+
+[React događaji](za-obnovu/0.3A-dogadjaji/lekcija.md) · [Tok upita](za-obnovu/0.3B-pretraga/lekcija.md) · [Metode teksta](za-obnovu/0.3D-pretraga-teksta/lekcija.md)
+
+<a id="routes"></a>
+## 5. Rutiranje i efekti — uvod
+
+**SPA** je aplikacija koja pri unutrašnjoj navigaciji menja prikaz u istom dokumentu. `BrowserRouter` koristi adresu i istoriju browsera. `Link` pokreće navigaciju, a `Routes` bira odgovarajuću rutu iz definicija `Route`.
+
+U [Book.jsx](../src/components/Book/Book.jsx) link vodi na putanju poput `/product/6`. U ruti `/product/:id` deo `:id` je parametar. [ProductDetail.jsx](../src/pages/ProductDetail/ProductDetail.jsx) čita ga pomoću `useParams()` kao string i traži proizvod pomoću `find`. Ako proizvod ne postoji, **early return** odmah vraća poruku. Ako ID jednog dana postane broj, proveri tipove pre strogog poređenja.
+
+**useEffect** sinhronizuje komponentu sa spoljnim sistemom. U [BigSlide.jsx](../src/components/BigSlide/BigSlide.jsx) efekat prijavljuje funkciju za događaj `resize`. Njegov **cleanup** uklanja istu funkciju pri uklanjanju komponente. Ako se zavisnosti promene, React prvo čisti prethodni efekat. Prazan niz `[]` označava da nema reaktivnih zavisnosti. U razvojnom Strict Mode režimu moguća je dodatna provera postavljanja i čišćenja.
+
+Za kruženje kroz slajdove koristi se ostatak pri deljenju `%`. Posebno proveri praznu listu, jedan element i povratak na stranicu. Ove teme tek čekaju praktičnu proveru.
+
+<a id="scss"></a>
+## 6. CSS i SCSS — dosadašnji pregled
+
+Sass prevodi SCSS u CSS koji browser primenjuje. **Nesting** je ugnježđavanje selektora. Unutar `.card` zapis `h2` cilja naslov u kartici, a `&:hover` samu karticu ispod pokazivača.
+
+| Pojam | Šta treba zapamtiti |
+|---|---|
+| Box model | Kod `box-sizing: border-box` zadate dimenzije obuhvataju unutrašnji razmak i okvir. |
+| Flexbox | `justify-content` raspoređuje po glavnoj osi, `align-items` po poprečnoj. `gap` zadaje razmak, `flex-wrap` omogućava prelamanje. |
+| Grid | Organizuje redove i kolone. Dobar kandidat za katalog. |
+| Responsive prikaz | Media queries menjaju pravila prema širini. Poredi isti sadržaj na istom zumiranju. |
+| Jedinice | `rem` zavisi od veličine fonta korena. `vw` i `vh` zavise od prozora. Procenti zavise od svojstva i konteksta. |
+| Slike | `object-fit: contain` čuva celu sliku u zadatom okviru. `cover` može odseći deo slike. |
+| Pristupačnost | Proveri tastaturu, vidljiv fokus, naziv kontrole i kontrast. Klikabilna ikonica sama nema sva ponašanja dugmeta. |
+
+U [index.scss](../src/index.scss) proveri globalni `overflow-x: hidden` pre zaključka zašto se sadržaj odseca. U DevTools privremeno isključi jedno pravilo i poredi prikaz na istoj širini. Snimci različitih širina ne dokazuju uzrok. Ciljne provere iz plana su 390, 768 i 1440 px.
+
+**Pregled za narednu fazu.** `$promenljiva` se obrađuje tokom prevođenja SCSS-a, a CSS `var(--boja)` browser može razrešiti tokom prikaza. `@use` učitava modul, `@forward` izlaže njegove članove. `@mixin` grupiše pravila, `@include` ih primenjuje, a `@function` vraća vrednost. `@if` bira granu, `@for` ponavlja po brojevima, `@each` prolazi kroz listu ili mapu. Ta pravila generišu CSS pre korišćenja aplikacije.
+
+<a id="build"></a>
+## 7. Pokretanje i production build
+
+Komande se pokreću iz direktorijuma sa [package.json](../package.json). Skripte ovog projekta koriste `react-scripts`.
+
+| Komanda | Kada je koristim |
+|---|---|
+| `npm.cmd ci` | Čista instalacija prema package-lock.json. Ponovo kreira node_modules, pa je ne ponavljam pri svakom pokretanju. |
+| `npm start` | Razvojni server. Zaustavljam ga sa Ctrl + C. |
+| `npm run build` | Generiše optimizovane fajlove u build/. Izmene radim u izvornom kodu. |
+| `npm test -- --watchAll=false` | Jedno pokretanje Jest testova bez čekanja na izmene. |
+
+**Compiled with warnings** znači da je build nastao uz upozorenja. U poslatom rezultatu build je uspeo. ESLint proverava kod i prijavio je neiskorišćene importe i JSX komentar. `deprecated` označava zastarelu mogućnost. Bezbednosne nalaze iz npm izveštaja procenjujemo zasebno. `--force` može promeniti verzije uz nekompatibilne izmene.
+
+Minifikacija smanjuje izlazni kod, a gzip kompresija smanjuje veličinu za prenos. Prijavljenih 210,91 kB je zbir tri navedena kompresovana JS i CSS fajla. Slike, fontovi i ostali zahtevi doprinose ukupnom prenosu.
+
+<a id="tests"></a>
+## 8. Frontend testiranje — Jest i React Testing Library
+
+**Jest** pronalazi testove, izvršava ih i prijavljuje rezultate. **React Testing Library** prikazuje komponente u testnom DOM-u i omogućava da tražiš elemente kako ih korisnik prepoznaje. **jsdom** simulira deo browser okruženja. Za stvarni raspored stranice potreban je i vizuelni pregled u browseru.
+
+### Primer van knjižare
+
+```jsx
+import { render, screen } from '@testing-library/react';
+import { Link, MemoryRouter } from 'react-router-dom';
+
+function Navigation() {
+  return <Link to="/profile">Moj profil</Link>;
+}
+
+test('prikazuje link ka profilu', () => {
+  render(
+    <MemoryRouter>
+      <Navigation />
+    </MemoryRouter>
+  );
+
+  const link = screen.getByRole('link', { name: 'Moj profil' });
+  expect(link).toBeInTheDocument();
+});
+```
+
+1. `test` opisuje očekivano ponašanje. Funkcija koju mu prosleđujemo sadrži proveru.
+2. `render` prikazuje komponentu u testnom okruženju. `MemoryRouter` daje linku kontekst rutiranja i čuva istoriju u memoriji. Početnu putanju možemo zadati preko `initialEntries`.
+3. `screen` pruža metode za traženje elemenata. `getByRole` koristi semantičku ulogu, a `name` pristupačno ime, ovde tekst linka.
+4. `expect` uvodi očekivanje. `toBeInTheDocument()` dolazi iz `jest-dom` i proverava prisustvo. Ovaj test sam po sebi ne dokazuje da klik otvara ispravnu stranicu.
+
+### Kako odabrati upit
+
+| Metoda | Kada je koristim |
+|---|---|
+| `getByRole` | Tražim dugme, link ili polje po ulozi. Obično polje `input type="search"` bez liste ima ulogu `searchbox`. |
+| `getByLabelText` | Polje ima povezanu oznaku. |
+| `getByText` | Proveravam vidljiv tekst, npr. poruku. U izrazu `/learn react/i` slovo i zanemaruje veličinu slova. |
+| `getByPlaceholderText` | Tražim tekst u praznom polju. Placeholder nije zamena za oznaku. |
+| `getByAltText` | Tražim sliku prema alternativnom tekstu. |
+
+`getBy` očekuje tačno jedan pogodak i odmah prijavljuje grešku ako ih je nula ili više. `queryBy` vraća `null` kad nema pogotka, što je korisno za proveru odsustva. `findBy` čeka asinhrono pojavljivanje i koristi se sa `await`.
+
+<a id="debug"></a>
+## 9. Debugging — kako smo čitali greške u BookDreams
+
+Prvo pogledaj broj izvršenih testova. Zatim čitaj prvu konkretnu grešku i pronađi prvu relevantnu liniju svog koda u **stack trace** prikazu, spisku poziva koji su doveli do greške. Promeni jednu stvar i ponovi istu komandu.
+
+| Poruka iz terminala | Šta smo utvrdili |
+|---|---|
+| `react-scripts is not recognized` | Nedostajale su lokalne zavisnosti. Posle instalacije proverili smo i ulazni HTML. |
+| `Cannot find module 'react-router-dom'` | Node je pronalazio paket, Jest 27 nije. U ovom projektu `moduleNameMapper` preusmerava taj import na `react-router` u testovima. To je lokalno rešenje za korišćene izvoze. |
+| `TextEncoder is not defined` | Router pri učitavanju koristi klasu za kodiranje teksta u UTF-8 bajtove. [setupTests.js](../src/setupTests.js) stavlja Node implementaciju iz `util` na raspolaganje pre testa. Ovakva dopuna okruženja je primer polyfilla. |
+| `basename ... is null` | Test direktno prikazuje App i preskače index.js. Link nije imao Router kontekst. U testu je dodat MemoryRouter. |
+| `Unable to find ... /learn react/i` | Renderovanje je stiglo do pretrage elementa. Test iz šablona traži tekst koji knjižara nema. |
+| `Invalid DOM property class` | Zasebno upozorenje u [Footer.jsx](../src/components/Footer/Footer.jsx). JSX koristi className. |
+
+**Kako razlikovati ishode.** `Test suite failed to run` uz `Tests: 0 total` u našim ispisima znači prekid tokom učitavanja. `1 failed, 1 total` znači da je test pokrenut i pao. Uspešan build ne garantuje prolazak testa.
+
+**Poslednje potvrđeno stanje.** [App.test.js](../src/App.test.js) još traži tekst iz šablona. Uvoz `./Index.scss` razlikuje se po velikom slovu od stvarnog `index.scss`, što može biti problem na sistemu koji razlikuje veličinu slova u putanjama.
+
+**Aktuelni zadatak.** Zameni proveru šablona proverom da je polje pretrage prisutno pri učitavanju. Zadrži Router okruženje. Prvo predvidi ishod, pa pokreni test i pročitaj rezime. Ovo proverava prisustvo polja. Filtriranje je zasebno ponašanje.
+
+## Za naredne sesije
+
+- **DRY** — jedno poslovno pravilo održavaj na jednom mestu. **KISS** — biraj jednostavno rešenje koje zadovoljava zahtev. **YAGNI** — složenost dodaj tek kada postoji konkretna potreba.
+- **Refaktorisanje** menja strukturu uz očuvanje ponašanja. Ako pri tome ispraviš rubni slučaj, posebno zabeleži i proveri tu promenu ponašanja.
+- Za proveru izaberi običan slučaj, granicu i ranije ponašanje koje mora ostati ispravno. Vraćaj se temi 1, 3, 7, 14, 30 i 60 dana od prve lekcije.
+- Napredni hookovi, asinhroni zahtevi, backend i infrastruktura ostaju u [planu razvoja](../ROADMAP.md). [Program računarstva](../COMPUTER_SCIENCE.md) vodi teorijske lekcije po oblastima.
+
+[Vežbe](README.md) · [Teme za obnovu](za-obnovu/README.md) · [Dnevnik grešaka](../MISTAKES.md) · [Intervju](../INTERVIEW.md)
