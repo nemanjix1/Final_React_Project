@@ -2,7 +2,7 @@
 
 **Faza 0.** Ovo je sažetak obrađenog gradiva. Za brzo ponavljanje izaberi jednu temu, predvidi rezultat primera i tek onda pročitaj objašnjenje.
 
-[JavaScript](#js) · [React](#react) · [Stanje](#state) · [Pretraga](#search) · [Rutiranje](#routes) · [SCSS](#scss) · [Pokretanje](#build) · [Testiranje](#tests) · [Greške iz projekta](#debug)
+[JavaScript](#js) · [React](#react) · [Stanje](#state) · [Pretraga](#search) · [Rutiranje](#routes) · [useEffect i cleanup](#effects) · [SCSS](#scss) · [Pokretanje](#build) · [Testiranje](#tests) · [Greške iz projekta](#debug)
 
 <a id="js"></a>
 ## 1. JavaScript — od vrednosti do poziva funkcije
@@ -220,7 +220,107 @@ console.log(words.includes('hari poter')); // false
 
 U [Book.jsx](../src/components/Book/Book.jsx) link vodi na putanju poput `/product/6`. U ruti `/product/:id` deo `:id` je parametar. [ProductDetail.jsx](../src/pages/ProductDetail/ProductDetail.jsx) čita ga pomoću `useParams()` kao string i traži proizvod pomoću `find`. Ako proizvod ne postoji, **early return** odmah vraća poruku. Ako ID jednog dana postane broj, proveri tipove pre strogog poređenja.
 
-**useEffect** sinhronizuje komponentu sa spoljnim sistemom. U [BigSlide.jsx](../src/components/BigSlide/BigSlide.jsx) efekat prijavljuje funkciju za događaj `resize`. Njegov **cleanup** uklanja istu funkciju pri uklanjanju komponente. Ako se zavisnosti promene, React prvo čisti prethodni efekat. Prazan niz `[]` označava da nema reaktivnih zavisnosti. U razvojnom Strict Mode režimu moguća je dodatna provera postavljanja i čišćenja.
+<a id="effects"></a>
+### 5.1. Kada mi treba useEffect?
+
+`useEffect` sinhronizuje komponentu sa spoljnim sistemom, na primer naslovom kartice browsera, tajmerom ili mrežnom vezom. Pitaj se šta treba da pokrene radnju.
+
+| Cilj | Gde ide logika | Zašto |
+|---|---|---|
+| Promeni temu na klik | `onClick` i setter | Korisnik je pokrenuo konkretnu radnju. |
+| Obriši prethodnu poruku o uspehu posle neuspešne validacije | `handleSubmit` | Ishod već znamo pri slanju forme. Promena `errors` sama ne briše `successMessage`. |
+| Izračunaj ukupnu cenu | Tokom renderovanja | Količina i cena već daju rezultat. |
+| Uskladi naslov kartice sa brojačem | `useEffect` sa `[count]` | Naslov treba da prati prikazanu vrednost, bez obzira na to šta je promenilo brojač. |
+
+```jsx
+useEffect(() => {
+  document.title = `Brojač: ${count}`
+}, [count])
+```
+
+React prvo primeni prikaz, a zatim pokrene efekat. Prvi argument je funkcija koja obavlja posao. Drugi je niz zavisnosti (*dependency array*). Uključi sve reaktivne vrednosti koje efekat čita, kao što su props i stanje. Prazan niz odgovara efektu koji ne čita takve vrednosti.
+
+### 5.2. Montiranje, ponovno renderovanje i demontiranje
+
+- **Mount** — React dodaje komponentu u prikaz. Efekat se prvi put pokreće.
+- **Re-render** — React ponovo poziva komponentu da izračuna prikaz. Ista komponenta na istom mestu zadržava stanje. Od zavisnosti zavisi da li će efekat ponovo raditi.
+- **Unmount** — React uklanja komponentu. Ako je efekat vratio funkciju za čišćenje (*cleanup*), React je poziva.
+
+U sledećim primerima brojimo samo renderovanja koja React primeni (*commit*). Zanemarujemo dodatnu razvojnu proveru u `StrictMode`, tokom koje možeš videti redosled `Start → Stop → Start` pri prvom montiranju.
+
+| Drugi argument | Prvo montiranje | Promeni se samo count | Promeni se samo name |
+|---|---|---|---|
+| `[]` | da | ne | ne |
+| `[count]` | da | da | ne |
+| `[count, name]` | da | da | da |
+| izostavljen | da | da | da |
+
+**Prazan niz i izostavljen argument daju različito ponašanje.** Ako se promeni samo treće stanje, recimo `city`, od ova četiri efekta ponavlja se samo poslednji. Ako se i `count` i `name` promene u jednom primenjenom renderovanju, efekat sa obe zavisnosti pokreće se jednom.
+
+### 5.3. Kako prebrojati izvršavanja efekta
+
+Za efekat sa `[count]` prvo zabeleži jedno pokretanje pri montiranju. Za svaki zaseban klik izračunaj konačnu vrednost. React poredi svaku zavisnost sa prethodnom pomoću `Object.is`. Dodaj jedno pokretanje samo ako se vrednost promenila.
+
+**Batching** znači da React grupiše ažuriranja. U jednom kliku `count` ostaje vrednost iz renderovanja koje je napravilo tu funkciju. Funkcionalni oblik `prev => ...` dobija prethodni rezultat iz reda ažuriranja.
+
+Svaki red počinje novim montiranjem sa `count = 10`. Ukupan broj uključuje montiranje.
+
+| Šta korisnik uradi | Tok računanja | Konačni count | Pokretanja efekta |
+|---|---|---:|---:|
+| Jedan klik, dvaput `setCount(count + 5)` | oba puta 10 + 5 | 15 | 2 |
+| Jedan klik, dvaput `setCount(prev => prev + 5)` | 10 → 15 → 20 | 20 | 2 |
+| Jedan klik, prvo dodaj 5 pa oduzmi 5 funkcionalno | 10 → 15 → 10 | 10 | 1 |
+| Tri zasebna klika, svaki dodaje 1 | 10 → 11 → 12 → 13 | 13 | 4 |
+| Dva zasebna klika, svaki postavlja 5 | 10 → 5 → 5 | 5 | 2 |
+
+**Česta zamka.** Ako u jednom kliku redom pozoveš `setCount(count + 5)`, `setCount(prev => prev * 2)` i `setCount(count - 5)`, red daje 15, zatim 30, pa 5. Poslednji poziv računa 10 − 5. Sa `setCount(prev => prev - 5)` dobio bi 25. U oba slučaja efekat vidi samo konačnu promenu posle klika.
+
+### 5.4. Cleanup — kojim redom React pokreće i zaustavlja efekat?
+
+```jsx
+useEffect(() => {
+  console.log('Start', count)
+  return () => {
+    console.log('Stop', count)
+  }
+}, [count])
+```
+
+`return` ovde predaje Reactu funkciju za kasnije. Svaki cleanup pamti vrednosti iz pokretanja kojem pripada. Zato pri prelasku sa 0 na 1 prvo vidiš `Stop 0`, pa `Start 1`.
+
+| Događaj | Dodatni ispis |
+|---|---|
+| Montiranje sa count = 0 | `Start 0` |
+| Promena samo name | nema ispisa |
+| count prelazi na 1 | `Stop 0` → `Start 1` |
+| count prelazi na 2 | `Stop 1` → `Start 2` |
+| Demontiranje | `Stop 2` |
+
+Za efekat sa `[]` koji samo ispisuje `Start` i `Stop`, deset ponovnih renderovanja ne dodaje ispise. Otvoriš stranicu, napustiš je i ponovo otvoriš. Ako se komponenta zaista uklonila i ponovo montirala, redosled je `Start → Stop → Start`. Drugi `Stop` sledi tek pri sledećem demontiranju.
+
+### 5.5. Primer sa tajmerom
+
+```jsx
+import { useEffect } from 'react'
+
+export default function Timer() {
+  useEffect(() => {
+    const timer = setInterval(() => {
+      console.log('Tik')
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [])
+
+  return <p>Tajmer radi</p>
+}
+```
+
+1. Pri montiranju `setInterval` traži od browsera da ponavlja funkciju približno svake sekunde. Vrednost `timer` je identifikator tajmera.
+2. Efekat vraća funkciju koja zna koji tajmer treba zaustaviti. Poziv `clearInterval(timer)` čeka izvršavanje te funkcije.
+3. Pri demontiranju React poziva cleanup. Bez njega bi stari tajmer nastavio da radi dok je isti dokument otvoren. Posle povratka na rutu radila bi dva tajmera.
+
+**Veza sa projektom.** U [BigSlide.jsx](../src/components/BigSlide/BigSlide.jsx) efekat prijavljuje funkciju `handleResize` za događaj `resize`. Cleanup uklanja istu funkciju. Pri pregledu koda prati šta se pokreće pri montiranju, šta browser poziva pri promeni širine i šta se uklanja pri odlasku sa stranice.
 
 Za kruženje kroz slajdove koristi se ostatak pri deljenju `%`. Posebno proveri praznu listu, jedan element i povratak na stranicu. Ove teme tek čekaju praktičnu proveru.
 
@@ -297,11 +397,100 @@ test('prikazuje link ka profilu', () => {
 |---|---|
 | `getByRole` | Tražim dugme, link ili polje po ulozi. Obično polje `input type="search"` bez liste ima ulogu `searchbox`. |
 | `getByLabelText` | Polje ima povezanu oznaku. |
-| `getByText` | Proveravam vidljiv tekst, npr. poruku. U izrazu `/learn react/i` slovo i zanemaruje veličinu slova. |
+| `getByText` | Pronalazim element po tekstu, recimo poruci o grešci. Za proveru vidljivosti postoji posebna provera `toBeVisible()`. |
 | `getByPlaceholderText` | Tražim tekst u praznom polju. Placeholder nije zamena za oznaku. |
 | `getByAltText` | Tražim sliku prema alternativnom tekstu. |
 
 `getBy` očekuje tačno jedan pogodak i odmah prijavljuje grešku ako ih je nula ili više. `queryBy` vraća `null` kad nema pogotka, što je korisno za proveru odsustva. `findBy` čeka asinhrono pojavljivanje i koristi se sa `await`.
+
+### Kako čitam test u tri koraka
+
+1. **Arrange (priprema)** — otvori odgovarajuću rutu i pronađi polja.
+2. **Act (radnja)** — simuliraj unos ili klik.
+3. **Assert (provera)** — pomoću `expect` proveri posledicu koju korisnik očekuje. Sam klik može proći i kada dugme ništa ne radi.
+
+U [App.test.js](../src/App.test.js) prikazujemo ceo App. Tako proveravamo saradnju komponenti, rutiranja i stanja. To je integracioni test. Provera jedne izdvojene funkcije bila bi jedinični test. Uspešna lokalna validacija ne dokazuje da je server napravio nalog.
+
+### MemoryRouter i početna stranica
+
+`MemoryRouter` čuva istoriju u memoriji testa. Bez zadate putanje počinje na `/`. Prop `initialEntries` prima niz adresa. Podrazumevano je aktivna poslednja. Prop `initialIndex` bira poziciju brojeći od nule.
+
+```jsx
+<MemoryRouter initialEntries={['/', '/students', '/teachers']} initialIndex={1}>
+  <SchoolApp />
+</MemoryRouter>
+```
+
+Školska aplikacija počinje na `/students`. Bez `initialIndex` prikazala bi `/teachers`. U BookDreams testu registracije dovoljna je jedna adresa, `/registrovanje`.
+
+### Koliko elemenata očekujem?
+
+| Upit | Nijedan | Jedan | Više |
+|---|---|---|---|
+| `getBy…` | greška | element | greška |
+| `queryBy…` | `null` | element | greška |
+| `getAllBy…` | greška | niz | niz |
+| `queryAllBy…` | prazan niz | niz | niz |
+
+Za očekivano prisustvo koristi `getBy…` zbog jasnije greške. Za odsustvo koristi `queryBy…` jer bi `getBy…` prekinuo test pre provere. Za rezultat koji stiže kasnije koristi `await screen.findBy…`. Upit vraća Promise, odnosno budući rezultat, i ima ograničeno vreme čekanja.
+
+### Uloga, pristupačno ime i oznaka
+
+- `getByRole('heading', { name: 'Raspored', level: 2 })` traži naslov nivoa h2. Uloga opisuje svrhu elementa. HTML oznaka `p` nije naziv uloge za traženje poruke.
+- Kod dugmeta je pristupačno ime obično njegov tekst. Kod polja ga može dati povezana oznaka. Opcija `name` u upitu cilja to ime, a ne HTML atribut `name`.
+- `<label htmlFor="city">Grad:</label>` povezuje se sa `<input id="city" />`. Klik na oznaku fokusira polje. Test ga pronalazi sa `screen.getByLabelText(/^Grad:$/i)` čak i ako se redosled promeni.
+- `inputs[1]` je uvek drugi element, ali posle promene rasporeda to može biti drugo polje. Za lozinku koristi povezanu oznaku jer `input type="password"` nema podrazumevanu ulogu `textbox`.
+
+### Regularni izrazi u upitima
+
+| Izraz | Šta traži |
+|---|---|
+| `'Ime:'` | Tačan tekst uz razlikovanje veličine slova nakon uobičajene normalizacije razmaka. |
+| `/Ime:/i` | Poklapa i „Ime:“ i „Prezime:“ jer traži deo teksta. Jednostruki upit tada prijavljuje više pogodaka. |
+| `/^Ime:$/i` | Cela oznaka. Znak `^` označava početak, a `$` kraj. Dvotačka je deo oznake pa ide pre kraja. |
+| `'/^Ime:$/i'` | Običan string koji uključuje kose crte i ostale znakove. |
+
+Oznaka `i` zanemaruje veličinu slova. Slova `š` i `Š` se poklapaju, ali `s` i `š` ostaju različita. Obrazac možeš proveriti van Reacta pomoću `/^Ime:$/i.test('Prezime:')`. Rezultat je `false`.
+
+### Simulacija unosa i provera rezultata
+
+Projekat koristi `@testing-library/user-event` 13.5.0. U toj verziji koristimo podrazumevani import i direktne pozive. Primeri sa `userEvent.setup()` pripadaju novijem API-ju. U našoj verziji klik i unos bez odlaganja su sinhroni. Sama oznaka `async` ne dodaje čekanje.
+
+```jsx
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+
+test('dopunjava naziv grada', () => {
+  render(<><label htmlFor="city">Grad:</label><input id="city" /></>)
+  const city = screen.getByLabelText(/^Grad:$/i)
+  userEvent.type(city, 'Novi')
+  userEvent.type(city, ' Sad')
+  expect(city).toHaveValue('Novi Sad')
+})
+```
+
+Drugi unos dopisuje tekst kada je kursor na kraju. Za zamenu prvo isprazni polje pomoću `userEvent.clear(city)`. Za klik prosledi pronađeno dugme funkciji `userEvent.click`.
+
+| Provera | Pitanje |
+|---|---|
+| `toHaveValue` | Koju vrednost ima polje? |
+| `toHaveTextContent` | Koji tekst sadrži element? |
+| `toBeInTheDocument()` | Da li je element u dokumentu? Tekst se zadaje u upitu. |
+| `.not.toBeInTheDocument()` | Da li element izostaje? |
+
+### Regresioni test — zašto je redosled važan
+
+Regresioni test štiti od povratka već ispravljene greške. U [Registrovanje.jsx](../src/pages/Registrovanje.jsx) unos menja podatke kroz `onChange`. Klik na dugme za slanje pokreće `onSubmit` i validaciju. Stanja `errors` i `successMessage` su nezavisna. Promena jednog ne briše drugo.
+
+| Radnja u istoj formi | Očekivana poruka | Šta time dokazujem |
+|---|---|---|
+| Pošaljem ispravne podatke | „Uspesna validacija“ | Poruka koju želim da uklonim zaista postoji. |
+| Dopunim potvrdu šifre jednim znakom | Prethodni uspeh još može biti prikazan | Promenio sam unos, ali još nisam ponovo poslao formu. |
+| Ponovo pošaljem formu | „Šifre se ne poklapaju“ bez poruke o uspehu | Nova greška se prikazuje i stara poruka nestaje. |
+
+Ako odmah pošalješ različite šifre, poruka o uspehu je od početka prazna. Takav test prolazi čak i ako se raniji uspeh nikada ne briše. Zato u regresionom testu zadrži istu formu između dva klika i proveri oba ishoda.
+
+Isto pravilo važi za pretragu. Provera vrednosti polja potvrđuje unos. Za proveru filtriranja izaberi naslov koji postoji pre pretrage, proveri da posle unosa nestaje i da traženi naslov ostaje. Inače test odsustva može proći i zbog pogrešno napisanog naslova.
 
 <a id="debug"></a>
 ## 9. Debugging — kako smo čitali greške u BookDreams
@@ -319,9 +508,14 @@ Prvo pogledaj broj izvršenih testova. Zatim čitaj prvu konkretnu grešku i pro
 
 **Kako razlikovati ishode.** `Test suite failed to run` uz `Tests: 0 total` u našim ispisima znači prekid tokom učitavanja. `1 failed, 1 total` znači da je test pokrenut i pao. Uspešan build ne garantuje prolazak testa.
 
-**Poslednje potvrđeno stanje.** [App.test.js](../src/App.test.js) još traži tekst iz šablona. Uvoz `./Index.scss` razlikuje se po velikom slovu od stvarnog `index.scss`, što može biti problem na sistemu koji razlikuje veličinu slova u putanjama.
+### Greške koje smo pravili u testovima
 
-**Aktuelni zadatak.** Zameni proveru šablona proverom da je polje pretrage prisutno pri učitavanju. Zadrži Router okruženje. Prvo predvidi ishod, pa pokreni test i pročitaj rezime. Ovo proverava prisustvo polja. Filtriranje je zasebno ponašanje.
+- **Scope (oblast važenja)** — svaki test ima svoju funkciju. Promenljiva iz prethodnog testa nije dostupna u sledećem. U istom bloku ne možeš dvaput deklarisati isti `const`, ali sačuvano dugme možeš kliknuti dvaput.
+- **Referenca na element** — promenljiva čuva pronađeni DOM element. Posle promene prikaza ne traži automatski novu poruku. Ponovi upit po tekstu koji sada očekuješ.
+- **Suprotne provere** — posle neuspeha proveri prisustvo greške i odsustvo uspeha. Ako obe provere ciljaju isti tekst, međusobno se isključuju.
+- **Pogrešan import ili verzija** — kada je `userEvent` nedefinisan proveri import. Ako objekat postoji, ali metoda nedostaje, proveri verziju paketa.
+
+**Poslednja provera.** U [App.test.js](../src/App.test.js) prošlo je sedam testova. Četiri pokrivaju pretragu, a tri registraciju, uključujući prelazak sa uspešne na neuspešnu validaciju. Za ciljano ponavljanje koristi `npm test -- --watchAll=false -t "removes success message"`. Oznaka `skipped` tada znači da ostali testovi nisu pokrenuti.
 
 ## Za naredne sesije
 

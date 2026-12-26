@@ -11,6 +11,7 @@ const Registrovanje = () => {
   })
 
   const [errors, setErrors] = useState({})
+  const [successMessage,setSuccessMessage]=useState("")
 
   const handleChange = (e) => {
     setFormData({
@@ -48,8 +49,10 @@ const Registrovanje = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (validate()) {
-      console.log('Uspešna registracija:', formData)
+      setSuccessMessage("Uspesna validacija")
     }
+    else{
+      setSuccessMessage("")    }
   }
 
   return (
@@ -57,7 +60,7 @@ const Registrovanje = () => {
       <h2>Dobrodošli na stranicu za registraciju</h2>
       <form onSubmit={handleSubmit}>
         
-          <label>Ime:</label>
+          <label htmlFor="ime">Ime:</label>
           <input
             type="text"
             id="ime"
@@ -68,7 +71,7 @@ const Registrovanje = () => {
           {errors.ime && <p className="error">{errors.ime}</p>}
     
 
-        <label>Prezime:</label>
+        <label htmlFor="prezime">Prezime:</label>
           <input
             type="text"
             id="prezime"
@@ -80,7 +83,7 @@ const Registrovanje = () => {
         
 
         
-          <label>Email:</label>
+          <label htmlFor='email'>Email:</label>
           <input
             type="email"
             id="email"
@@ -92,7 +95,7 @@ const Registrovanje = () => {
         
 
         
-          <label>Šifra:</label>
+          <label htmlFor='sifra'>Šifra:</label>
           <input
             type="password"
             id="sifra"
@@ -104,7 +107,7 @@ const Registrovanje = () => {
         
 
         
-          <label>Potvrdite vašu šifru:</label>
+          <label htmlFor='potvrdaSifre'>Potvrdite vašu šifru:</label>
           <input
             type="password"
             id="potvrdaSifre"
@@ -116,6 +119,7 @@ const Registrovanje = () => {
         
 
         <button type="submit">Potvrdite vaše podatke</button>
+        {successMessage && <p>{successMessage}</p>}
       </form>
     </div>
   )
