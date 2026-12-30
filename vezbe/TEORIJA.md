@@ -517,6 +517,22 @@ Prvo pogledaj broj izvršenih testova. Zatim čitaj prvu konkretnu grešku i pro
 
 **Poslednja provera.** U [App.test.js](../src/App.test.js) prošlo je sedam testova. Četiri pokrivaju pretragu, a tri registraciju, uključujući prelazak sa uspešne na neuspešnu validaciju. Za ciljano ponavljanje koristi `npm test -- --watchAll=false -t "removes success message"`. Oznaka `skipped` tada znači da ostali testovi nisu pokrenuti.
 
+## 10. Od slidera do sopstvenog hooka
+
+**Lazy initialization** je odložena inicijalizacija. U izrazu `useState(getScreenType)` React dobija funkciju za određivanje početne vrednosti. Kod `useState(getScreenType())` JavaScript je poziva pri svakom renderovanju. Pri promeni veličine prozora želimo svežu vrednost, pa tada ponovo pozivamo funkciju.
+
+**Izvedene vrednosti.** U BigSlide se pamte trenutni indeks i kategorija ekrana. Broj vidljivih knjiga je manja od dve vrednosti, kapaciteta ekrana i broja knjiga. Strelice su potrebne samo ako postoje dodatne knjige. Prazan niz obrađujemo posle svih hookova kako bi redosled poziva ostao isti.
+
+**Kruženje.** Za pet knjiga i trenutni indeks 0 na desktopu, Array.from pravi tri pozicije. Pomeraj za jednu ulevo daje −1, 0, 1. Dodavanje dužine i ostatak pri deljenju vraćaju 4, 0, 1. Metoda map povezuje te indekse sa karticama. Stabilan key je ID knjige jer se mesto na ekranu menja.
+
+**Custom hook** je funkcija čije ime počinje sa use i velikim slovom, poput [useToggle](0.4A-useToggle/README.md). Omogućava ponovnu upotrebu logike sa React hookovima. Svaki poziv useToggle dobija sopstveno stanje. Ako dva menija treba da prate isto stanje, zajednički roditelj može da pozove hook jednom i prosledi vrednosti deci.
+
+**Povratna vrednost.** Hook vraća objekat unutar funkcije. Destructuring izdvaja njegova svojstva po imenu. Pri povezivanju sa klikom prosleđujemo referencu na funkciju. Zagrade iza njenog imena odmah bi je pozvale.
+
+### Plitka kopija i ugnježdeni objekti
+
+U kopiji `{ ...product }` svojstvo `specifications` i dalje pokazuje na isti objekat. Dodela nove cene menja samo kopiju, ali upis u zajednički objekat specifikacija vidi se i na originalu. Zato pri izmeni RAM-a kopiraj oba nivoa. Posle spread operatora navedi svojstvo čiju vrednost menjaš. Proveri novu vrednost, sačuvana svojstva i original. Poređenje pomoću `===` proverava identitet objekata.
+
 ## Za naredne sesije
 
 - **DRY** — jedno poslovno pravilo održavaj na jednom mestu. **KISS** — biraj jednostavno rešenje koje zadovoljava zahtev. **YAGNI** — složenost dodaj tek kada postoji konkretna potreba.
@@ -525,3 +541,68 @@ Prvo pogledaj broj izvršenih testova. Zatim čitaj prvu konkretnu grešku i pro
 - Napredni hookovi, asinhroni zahtevi, backend i infrastruktura ostaju u [planu razvoja](../ROADMAP.md). [Program računarstva](../COMPUTER_SCIENCE.md) vodi teorijske lekcije po oblastima.
 
 [Vežbe](README.md) · [Teme za obnovu](za-obnovu/README.md) · [Dnevnik grešaka](../MISTAKES.md) · [Intervju](../INTERVIEW.md)
+
+### Flexbox i tekst na uskom ekranu
+U koloni sa horizontalnim pisanjem align-items centrira elemente kada je vrednost center. Nasleđeno text-align određuje poravnanje redova teksta. Prelom zavisi od dostupne širine i mesta za prelom.
+
+## Od EmptyState do Flexbox rasporeda · 29.12.2026.
+
+### Kako pratim jednu boju
+
+1. Sass prevodi ugnežđeni selektor `.profile { h2 { color: var(--title, navy); } }` u pravilo za `.profile h2`. Ono obuhvata naslove na bilo kojoj dubini unutar profila.
+2. `src/index.scss` učitava partial `src/styles/_variables.scss` pomoću `@use 'styles/variables';`. Putanja kreće iz direktorijuma fajla koji učitava modul. `./` označava trenutni direktorijum, a `../` roditeljski. Donja crta i ekstenzija mogu se izostaviti.
+3. Sass obrađuje `$` promenljive pri kompajliranju. CSS promenljive iz `:root` ostaju u CSS-u. Kad je globalni stil učitan, komponenta može koristiti `var()` bez ponovnog `@use`.
+4. Browser prvo traži vrednost na samom elementu. Obična CSS promenljiva inače se nasleđuje od roditelja. Ako `--title` nije definisana ni nasleđena, koristi se rezervna boja `navy`. Zato klasa teme na roditelju može promeniti boje potomaka.
+
+U EmptyState naslov koristi `--color-text`, a opis i ikonica `--color-text-muted`. Zajedničko ime ima smisla kada vrednosti treba menjati zajedno. Razmak i veličina teksta mogu danas biti jednaki, a sutra se menjati nezavisno.
+
+### Jedinice i prilagođavanje širini
+
+| Zapis | Osnova | Primer |
+|---|---|---|
+| `px` | CSS piksel | Zoom menja prikaz i kada je font zadat u px. |
+| `rem` | Font korenskog elementa | `1.75rem` je 28px uz koren 16px, a 35px uz 20px. |
+| `em` za font | Font roditelja | Uz roditelja od 20px, `1.5em` daje 30px. |
+| `em` za padding | Izračunati font samog elementa | Uz font od 30px, `2em` daje 60px po strani. |
+| `vw` | Jedan procenat širine viewporta | Na širini 1000px, `5vw` je 50px. |
+
+`@media (max-width: 480px)` uključuje i 480px. Kada važe dva jednako prioritetna pravila iste specifičnosti, kasnije pobeđuje. Kod desktop-first pristupa zato prvo pišemo širi prag, zatim uži. Vrednost `480` bez jedinice nije validna dužina za ovaj uslov.
+
+`clamp(minimum, željena vrednost, maksimum)` ograničava željenu vrednost. U EmptyState vertikalni padding `clamp(2rem, 5vw, 5rem)` uz koren 16px iznosi 32px do širine 640px, zatim raste do 80px na 1600px i tu ostaje. Horizontalni padding je `1.25rem`. U DevTools izaberi element i u Computed uporedi `padding-top` na 400px i 1000px. Očekuješ 32px i 50px. Privremeni `outline` otkriva granice bez promene rasporeda.
+
+### Box model i calc()
+
+Redosled iznutra ka spolja je sadržaj, padding, border, margin. Pozadina se podrazumevano crta i ispod okvira. Margina ostaje providna.
+
+Za širinu 300px, padding 20px, okvir 5px i marginu 15px sa svake strane računamo ovako.
+
+| Model | Sadržaj | Širina sa horizontalnim marginama |
+|---|---|---|
+| `content-box` | 300px | 300 + 40 + 10 + 30 = 380px |
+| `border-box` | 300 − 40 − 10 = 250px | 300 + 30 = 330px |
+
+U jednom redu od četiri kartice postoje tri razmaka. Za `gap: 24px` širina jedne je `calc((100% - 72px) / 4)`. Na 1600px dobija se 382px. Oko `+` i `-` piši razmake. Deljenje ostaje unutar funkcije.
+
+### Flexbox — postupak za računanje
+
+`flex: 1 2 300px` znači `grow shrink basis`. Podrazumevano je `0 1 auto`. Kod horizontalnog pisanja `row` prati širinu, a `column` visinu. `flex-basis` određuje početnu veličinu po glavnoj osi. Za `auto` polazimo od odgovarajuće dimenzije, a ako je i ona `auto`, od sadržaja.
+
+Za sledeće primere pretpostavljamo jedan red, bez margina, okvira, paddinga i ograničenja sadržaja. Zbir aktivnih faktora je bar 1.
+
+1. Od širine roditelja oduzmi sve razmake i zbir početnih širina.
+2. Višak deli prema faktorima `flex-grow`. Dodaj dobijene delove početnim širinama. Jednak rast daje jednak dodatak čak i kada su početne širine različite.
+3. Za manjak izračunaj težinu svake kartice kao `flex-shrink × flex-basis` kada su baze zadate u pikselima. Gubitak je `manjak × težina / zbir težina`. Oduzmi gubitak od početne širine.
+4. Faktor 0 isključuje karticu iz te raspodele. Ako su svi faktori smanjivanja nula, manjak ostaje. `nowrap` drži jedan red, a `wrap` dozvoljava prelamanje. Sadržaj i minimalne širine mogu ograničiti smanjivanje.
+5. Proveri zbir konačnih širina i razmaka. Zaokruži tek na kraju.
+
+**Primer rasta.** U 1000px baze 200, 200 i 300px ostavljaju 300px. Faktori 1, 2 i 0 daju dodatke 100, 200 i 0px. Rezultat je 300, 400 i 300px.
+
+**Primer smanjivanja.** U 800px tri baze po 300px i dva razmaka po 20px stvaraju manjak od 140px. Faktori 1, 2 i 0 daju težine 300, 600 i 0. Prva gubi trećinu manjka, druga dve trećine. Provera je 253,33 + 206,67 + 300 + 40 = 800px.
+
+**Različite baze.** Baze 200, 300 i 500px uz faktore smanjivanja 1, 2 i 1 daju težine 200, 600 i 500. Kada nedostaje 100px, prva gubi 100 × 200 / 1300 ≈ 15,38px.
+
+### Fotografija u zadatom okviru · 29.12.2026.
+
+Širina i visina određuju okvir elementa img. Svojstvo object-fit određuje kako se fotografija uklapa u taj okvir. I cover i contain čuvaju proporcije. Cover popunjava okvir i može odseći deo fotografije. Contain prikazuje celu fotografiju i može ostaviti prazan prostor. Podrazumevani fill može izobličiti sliku. Za pozadinske slike sličnu ulogu ima background-size.
+
+Kod banera proveri šta ostaje vidljivo na uskom ekranu. Kod korica knjige proveri da li su vidljivi naslov i autor.

@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
-import './SearchBar.scss';
+import React from 'react';
+import './SearchBar.scss'
 
-const SearchBar = ({ onSearch }) => {
-  const [searchTerm, setSearchTerm] = useState('');
+const SearchBar = ({ onSearch, searchTerm}) => {
+  
 
   // Funkciju definišemo izvan JSX
   const handleChange = (e) => {
-    setSearchTerm(e.target.value);
+   
     onSearch(e.target.value);
    
   };

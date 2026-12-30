@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+
 import './NavBar.scss';
 import { Link } from 'react-router-dom';
 import Hamburger from '../Hamburger/Hamburger';
@@ -7,27 +7,17 @@ import Logo from '../Logo/Logo';
 import Registration from '../Registration/Registration';
 import WishListPay from '../WishListPay/WishListPay';
 import ProductData from '../../ProductData';
+import useScreenType from '../../hooks/useScreenType';
 
-const NavBar = ({ onSearch,wishListCount }) => {
-  const [screenType, setScreenType] = useState(getScreenType());
-
-  function getScreenType() {
-    return window.innerWidth < 750 ? 'mobile' : 'desktop';
-  }
-
-  useEffect(() => {
-    const handleResize = () => setScreenType(getScreenType());
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
+const NavBar = ({ onSearch,wishListCount,searchTerm }) => {
+  const screenType=useScreenType()
   return (
     <div className="navbar">
       {screenType === 'desktop' ? (
         <>
           <div className="firstRow">
             <Link to='/'><Logo /></Link>
-            <SearchBar ProductData={ProductData} onSearch={onSearch}/>
+            <SearchBar ProductData={ProductData} onSearch={onSearch} searchTerm={searchTerm}/>
             <Registration />
             <WishListPay wishListCount={wishListCount} />
           </div>
@@ -43,7 +33,7 @@ const NavBar = ({ onSearch,wishListCount }) => {
           </div>
           <div className="secondRow">
          <Link to='/'><Logo /></Link>
-            <SearchBar ProductData={ProductData} onSearch={onSearch} />
+            <SearchBar ProductData={ProductData} onSearch={onSearch} searchTerm={searchTerm} />
           </div>
           <Hamburger />
         </>

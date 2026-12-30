@@ -10,7 +10,9 @@ const HeroSectionSlide = ({slide}) => {
   return (
     <div className="herosectionslide">
       
-       <img src={slide.image} alt={slide.image} />
+       <img style={{objectPosition: slide.objectPosition}}
+            src={slide.image}
+            alt={slide.alt} />
       <div className='content1'>
         <h3>{slide.naslov}</h3>
         <p>{slide.text}</p>

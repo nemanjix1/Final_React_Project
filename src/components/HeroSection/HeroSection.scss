@@ -1,6 +1,6 @@
-.container{
-    width:100vw;
-    height:100vh
+.hero-container{
+    width:100%;
+    height:clamp(20rem, 60vh, 40rem);
 }
 .heroSection{
     margin:0;

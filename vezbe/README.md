@@ -16,3 +16,4 @@ Prvo otvori zadatak i pokušaj da ga rešiš iz sećanja. Zatim uporedi svoj pok
 | 0 | [0.2F — Kontrola jačine zvuka](0.2F-zvuk/README.md) | useState, četiri props-a, if/else, granice |
 | 0 | [0.2I — Refaktorisana kontrola zvuka](0.2F-zvuk/README.md) | Math.min, Math.max, disabled |
 | 0 | [0.2K — Korpa](0.2K-korpa/README.md) | izvedene vrednosti, props, lager |
+| 0 | [0.4A — useToggle i Menu](0.4A-useToggle/README.md) | custom hook, destructuring i uslovni prikaz |

@@ -1,0 +1,23 @@
+.empty-state{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    gap:1rem;
+    background-color: gray;
+    padding: clamp(2rem, 5vw,5rem) 1.25rem;
+    text-align: center;
+    span{
+        font-size: 3rem;
+        color:var(--color-text-muted);
+    }
+    h2{
+        font-size: 1.75rem;
+        color: var(--color-text);
+    }
+    p{
+        font-size: 1rem;
+        color:var(--color-text-muted);
+    }
+    
+   
+}

@@ -10,7 +10,8 @@ Faza 0 — Obnavljanje Reacta i pregled projekta
 - [ ] Proveri package.json, ulazni HTML i src/index.js. Ako početni HTML nedostaje, reši pokretanje u posebnom koraku. Zabeleži postupak za pokretanje, build i testove. Uporedi rezultate sa predviđanjima iz prve vežbe.
 - [ ] Ukloni ispis lozinki iz registrovanja. Proveri resetovanje polja pri prijavi, postojeće rute, prikaz 404 i početni test iz šablona.
 - [ ] U App.jsx i Book.jsx obnovi props, state, event handlere i uslovni prikaz. Prati jedan proizvod od kartice do detalja kroz useParams i find.
-- [ ] U BigSlide.jsx objasni useEffect, resize listener, cleanup, prethodno stanje i kruženje indeksa. Proveri prazan niz, jednu knjigu i promenu širine.
+- [x] U BigSlide.jsx objasni useEffect, resize listener, cleanup, prethodno stanje i kruženje indeksa. Proveri prazan niz, jednu knjigu i promenu širine.
+- [ ] Primeni useToggle u vežbi Menu i objasni nezavisnost dva poziva. Potom proceni izdvajanje zajedničkog praćenja širine u BigSlide i NavBar.
 - [ ] U ProductPages.jsx i Placanje.jsx obnovi map, slice, filter i reduce. Dodaj samostalno jednu malu funkciju, na primer dugme za brisanje pretrage ili prethodnu i sledeću stranicu.
 Provera. Mogu da pokrenem projekat, pokažem tok podataka i samostalno objasnim jednu izmenu.
 Faza 1 — Vizuelna pravila i organizacija SCSS-a
@@ -168,8 +169,8 @@ Za novu sesiju upiši po jedan red za svaku proverenu temu. Zabeleži da li si r
 Datum	Tema ili test	Prva lekcija	Samostalno ili uz pomoć	Ocena /10	Greška ili dokaz razumevanja	Sledeća provera
 —	—	—	—	—	—	—
 Beleška za sledeću sesiju
-- Poslednja proverena stavka — još nije upisana.
-- Dokaz provere ili rezultat testa — upisati posle vežbe.
-- Šta mogu sam da objasnim — upisati svojim rečima.
-- Šta ponavljam — odabrati jednu temu.
-- Sledeći korak — faza 0, praćenje pretrage.
+- Poslednja proverena celina — BigSlide. Pregledan je i prvi pokušaj pisanja custom hooka useToggle.
+- Dokazi i preostale provere — [PROGRESS.md](PROGRESS.md).
+- Mogu da objasnim zašto su broj vidljivih knjiga i indeksi izvedene vrednosti.
+- Za obnovu — razlika između poziva funkcije i prosleđivanja reference.
+- Sledeći korak — faza 0, primena useToggle u Menu.

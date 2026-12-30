@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ProductPages.scss';
-import PageNotFound from '../PageNotFound/PageNotFound';
-
+import EmptyState from '../../components/EmptyState/EmptyState';
 const ProductPages = ({ title = '', items = [], itemsPerPage = 8 }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
   if (!items || items.length === 0) {
-    return <Link to='*'><PageNotFound /></Link>
+    return <EmptyState icon={<i className="fas fa-search"></i>} 
+          title="Nema pronadjenih proizvoda" 
+          description="Pokusajte sa drugim nazivom proizvoda" />
   }
 
   const indexOfLastItem = currentPage * itemsPerPage;

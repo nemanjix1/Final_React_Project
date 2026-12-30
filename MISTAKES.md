@@ -14,8 +14,19 @@ Početne beleške iz vežbi 24.12.2026. opisuju ranije pokušaje. Ispravka uz po
 
 ## Nove beleške
 
+**Ponovljena greška sa opsegom, 27.12.2026.** Kao kod useToggle, prerano zatvorena funkcija ostavila je deo koda izvan hooka. U useScreenType je to bio useEffect. Pri obnovi u editoru označi početnu zagradu hooka i pronađi njen par pre dodavanja return naredbe.
+
 | Datum i zadatak | Očekivano i stvarno ponašanje | Hipoteza i dokaz uzroka | Ispravka | Provera da se greška ne vrati | Datum ponavljanja |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| 26.12.2026. Registracija | Posle neuspeha ostaje prethodni uspeh | Promena errors ne briše successMessage | Obrisati prethodni uspeh pri neuspehu | U istoj formi prvo uspeh, zatim greška bez poruke o uspehu | 29.12.2026. |
+| 27.12.2026. BigSlide | Mešanje resize događaja sa ponovnim pokretanjem efekta | Osluškivač ostaje registrovan između renderovanja | Razlikovati registraciju, poziv funkcije i cleanup | Pratiti odlazak sa stranice i povratak | 28.12.2026. |
+| 27.12.2026. useToggle | return izvan funkcije | Vitičasta zagrada prerano zatvorila hook | Vratiti objekat unutar hooka | Objasniti gde su dostupni isOpen i toggle | 28.12.2026. |
+
+### Za obnovu · 29.12.2026.
+
+- Kod `em` prvo odredi font deteta prema roditelju, zatim padding prema detetu. Za `rem` proveri font korena.
+- Kod `border-box` za sadržaj oduzmi oba paddinga i obe ivice. Margine dodaj tek za ukupan zauzeti prostor.
+- Kod `@use` kreni od fajla koji učitava modul. Za `max-width` proveri jedinicu i granicu u browseru.
+- Kod rasta deli samo višak. Kod smanjivanja prvo oduzmi i sve razmake od dostupnog prostora. U poslednjoj vežbi 247 + 214 + 300 + 40 = 801px. Proveri i odnos gubitaka 1 prema 2.
 
 [Napredak](PROGRESS.md) · [Teme za obnovu](vezbe/za-obnovu/README.md)

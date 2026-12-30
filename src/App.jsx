@@ -41,7 +41,7 @@ function App() {
   return (
     <div className="container">
       
-      <NavBar onSearch={setSearchTerm} wishListCount={wishList.length} />
+      <NavBar onSearch={setSearchTerm} wishListCount={wishList.length} searchTerm={searchTerm} />
 
       <Routes>
         <Route
