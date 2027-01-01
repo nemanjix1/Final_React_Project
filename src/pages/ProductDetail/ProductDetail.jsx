@@ -3,6 +3,7 @@ import React from 'react';
 import { useParams, Link} from 'react-router-dom';
 import ProductData from '../../ProductData';
 import './ProductDetail.scss';
+import formatPrice from '../../utils/formatPrice';
 
 const ProductDetail = ({addToWishList}) => {
   const { id } = useParams();
@@ -35,7 +36,7 @@ const ProductDetail = ({addToWishList}) => {
           <p><span>Prosečna ocena: </span>{product.ocena ?? 'N/A'}</p>
           {product.ocena && renderStars(product.ocena)}
         </div>
-        <p className="cena"><span>Cena:</span>{product.cena}</p>
+        <p className="cena"><span>Cena:</span>{formatPrice(product.cena)}</p>
         <p className="kategorija"><span>Kategorija:</span>{product.genre}</p>
         
       <p className="description">{product.opis}</p>

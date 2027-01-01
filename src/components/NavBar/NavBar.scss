@@ -1,12 +1,13 @@
 .navbar {
   width: 100%;
   padding: 20px;
- 
+  margin-bottom:20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  overflow-y: hidden;
+  align-items: center;
+  gap: 20px;
+ 
 
   .firstRow {
     width: 100%;
@@ -22,7 +23,7 @@
   }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1024px) {
   .navbar {
     padding: 0;
     border: none;
@@ -37,10 +38,13 @@
     }
 
     .secondRow {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      align-items: center;
+    width:100%;
+    padding-inline:20px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+    
+      
       gap: 10px;
       padding: 10px 0;
     }

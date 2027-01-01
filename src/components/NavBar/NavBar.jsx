@@ -13,7 +13,7 @@ const NavBar = ({ onSearch,wishListCount,searchTerm }) => {
   const screenType=useScreenType()
   return (
     <div className="navbar">
-      {screenType === 'desktop' ? (
+      {(screenType === 'largeDesktop' || screenType==='desktop' || screenType==='smallDesktop') ? (
         <>
           <div className="firstRow">
             <Link to='/'><Logo /></Link>
@@ -25,17 +25,32 @@ const NavBar = ({ onSearch,wishListCount,searchTerm }) => {
             <Hamburger />
           </div>
         </>
-      ) : (
+      ) : screenType === 'tablet' ? (
         <>
+          <div className="firstRow">
+             <Registration />
+            <WishListPay wishListCount={wishListCount} />
+          </div>
+          <div className="secondRow">
+            <Link to='/'><Logo /></Link>
+            <SearchBar ProductData={ProductData} onSearch={onSearch} searchTerm={searchTerm} />
+            <Hamburger />
+          </div>
+        </>
+       
+      ):(
+        <>
+         <>
           <div className="firstRow">
             <Registration />
             <WishListPay wishListCount={wishListCount} />
           </div>
           <div className="secondRow">
-         <Link to='/'><Logo /></Link>
-            <SearchBar ProductData={ProductData} onSearch={onSearch} searchTerm={searchTerm} />
-          </div>
+          <Link to='/'><Logo /></Link>
           <Hamburger />
+          </div>
+          <SearchBar ProductData={ProductData} onSearch={onSearch} searchTerm={searchTerm} />
+        </>
         </>
       )}
     </div>

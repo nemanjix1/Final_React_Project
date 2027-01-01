@@ -1,5 +1,30 @@
+  $breakpoint-small-mobile:500px;
+  $breakpoint-mobile:768px;
+  $breakpoint-tablet:1024px;
+  $breakpoint-small-desktop:1280px;
+  $breakpoint-large-desktop:1600px;
+
 :root{
     --color-text:#1e293b;
     --color-text-muted:#64748b;
     --container-max-width:1440px;
+    --color-surface-hover:#e2e8f0;
+    --color-focus:#2563eb;
+    --color-surface:#f8fafc;
+    --space-xs:0.25rem;
+    --space-sm:0.5rem;
+    --space-md:1rem;
+    --space-lg:1.5rem;
+    --space-xl:2rem;
+    --space-2xl:3rem;
+    --shadow-sm: 0 2px 6px rgba(0,0,0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0, 0.12);
+    --breakpoint-small-mobile:#{$breakpoint-small-mobile};
+    --breakpoint-mobile:#{$breakpoint-mobile};
+    --breakpoint-tablet:#{$breakpoint-tablet};
+    --breakpoint-small-desktop:#{$breakpoint-small-desktop};
+    --breakpoint-large-desktop:#{$breakpoint-large-desktop};
+
+  
 }
+

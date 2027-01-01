@@ -4,7 +4,9 @@
 
 **Faza 0 · 27.12.2026.** Nemanja piše sav kod. Samostalno je povezao [Menu i useToggle](vezbe/0.4A-useToggle/README.md). Privremeno 9/10, jedan bod manje za sintaksu zbog znaka | ispred const. Mentor je u memoriji bez tog znaka proverio početni prikaz i tri klika u jsdom. Odložena provera ostaje otvorena.
 
-**Jedini aktivan zadatak · 30.12.2026.** Objasniti da li ime pri default importu mora odgovarati imenu izvezene promenljive.
+**Nastavak · 30.12.2026.** [Aktivan zadatak UI-01](docs/TASKS.md) · [Stanje koda i dokazi](docs/PROGRESS.md). Nemanja je povezao useSlider sa BigSlide, predvideo ponašanje strelica na 768 i 769 px i primenio mapu veličina. Za namespace je dobio smernicu, a za poziv mixina tačan zapis na zahtev. Poslednja ocena za refaktorisanje je 9/10 uz pomoć. Odložena provera 31.12. na drugom primeru treba da obuhvati samostalan poziv mixina sa @content.
+
+Uz smernice za argument i poziv funkcije Nemanja je povezao useSlider sa HeroSection. U jsdom su prošli klikovi na svih pet kružića i prelazi preko obe granice. Posle refaktorisanja su provereni uzastopni pozivi i 33 provere za goToIndex. Za ponavljanje 31.12. samostalno objasniti razliku između trenutnog i izabranog indeksa i preimenovanje imenovanog importa.
 
 Nemanja je uz plan koraka sam izdvojio pet slajdova i importe u src/data/slideData.js. Proverene putanje i JSX. U jsdom su potvrđeni izbor svih pet naslova i prelazi 1 → 5 → 1. Vizuelni prikaz nakon izdvajanja nije proveren. [Rečnik podataka](DATA_DICTIONARY.md) ažuriran.
 

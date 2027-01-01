@@ -1,15 +1,44 @@
+@use '../../styles/mixins';
 .herosectionslide{
-  
-    width:90%;
+    min-height:0;
+    width:100%;
     height: 100%;
     display:flex;
     justify-content: flex-start;
     align-items: center;
+    visibility:hidden;
+    grid-area:1/1;
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0.5s;
+    @include mixins.reduced-motion{
+        transition:none;
+    }
+    &.active{
+        visibility: visible;
+        opacity:1;
+    }
     &>img{
         object-fit: cover;
-       
+        background-color: var(--color-surface);
         width:50%;
         height: 100%;
+    }
+    @include mixins.mobile{
+        height: auto;
+        flex-direction: column;
+        .content1,
+        img{
+            width:100%;
+            
+
+        }
+       
+        img{
+            height: auto;
+            aspect-ratio: 4/3;
+            
+        }
+        
     }
  
 
@@ -17,23 +46,31 @@
     .content1{
     width:50%;
     height: 100%;
-    padding:30px;
+    padding:var(--space-xl);
     display:flex;
     flex-direction: column;
-    justify-content:space-evenly;
+    justify-content:center;
     align-items: center;
+    gap:var(--space-md);
+    text-align: center;
     background-color: aquamarine;
    
 
     h3{
         font-size: 40px;
         color: blueviolet;
+        line-height:1.2;
     }
     p{
-        font-size: 20px;;
+        font-size: 20px;
+        line-height: 1.5;
     }
 
     //justify-content: space-between;
+    @include mixins.mobile{
+        height: auto;
+        flex-grow:1;
+    }
 }
 
 @media(max-width:900px){

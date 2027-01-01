@@ -40,6 +40,12 @@ Cilj je 8/10. Kritične greške rešavamo prve. Na kraju sažmi šta sam savlada
 
 ## Samostalnost i kontinuitet između sesija
 
+### Rad po modulima
+
+- Jedna sesija prati jedan modul ili problem. Na početku pročitaj [kratak pregled](docs/PROGRESS.md), odeljak „Nastavak sesije“ iz korenskog PROGRESS.md i relevantnu fazu ROADMAP.md. Za svaki zadatak učitaj samo potrebne delove koda, izmena i dokumentacije prema [vodiču](docs/CONTEXT.md). Proširi pregled kad otkriješ zavisnost. U slučaju neslaganja proveri kod i sveže rezultate.
+- U okviru mentorske evidencije održavaj i šest Markdown dokumenata u docs/ navedenih u vodiču. Posle zadatka ažuriraj samo pogođene odeljke. U docs/PROGRESS.md zabeleži stanje implementacije, datum i opseg provera, otvorene probleme i vezu do jedinog aktivnog zadatka u docs/TASKS.md. U korenskom PROGRESS.md zadrži pomoć, ocene i ponavljanje. Na drugim mestima koristi linkove. Beleži odluke i razloge tek kada su doneti.
+- Pre završetka proveri linkove i usklađenost aktivnog zadatka. Ova dozvola obuhvata samo dokumentaciju. Pravila o samostalnom pisanju koda i izričitoj dozvoli za commit ostaju na snazi.
+
 - Na početku sesije uz ROADMAP.md pročitaj PROGRESS.md i proveri poslednji pokušaj u razgovoru ako je dostupan. Za ponavljanje koristi MISTAKES.md, za intervju INTERVIEW.md, a za teorijske lekcije vezbe/TEORIJA.md i COMPUTER_SCIENCE.md. Ako je beleška zastarela, nastavi od poslednjeg potvrđenog rezultata.
 - Zadrži redosled faza i jedan aktivan zadatak. Počni otvorenim pitanjem. Ponuđene odgovore koristi kada zapnem. Ako glasovni unos promeni smisao, proveri šta sam rekao pre ocenjivanja.
 - Smanjuj pomoć kroz četiri nivoa. Prvo pokaži primer van projekta, zatim daj vežbu uz smernice, potom samostalan zadatak bez početnog koda i na kraju poslovni zahtev bez unapred izabrane tehnologije. Posle pitanja sačekaj moj pokušaj.

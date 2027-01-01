@@ -1,11 +1,9 @@
 import React from 'react';
 import '../stylespages/Placanje.scss';
+import formatPrice from '../utils/formatPrice';
 
 const Placanje = ({ wishList, clearWishList }) => {
-  const totalCena = wishList.reduce((total, item) => {
-    const cenaBroj = parseInt(item.cena, 10);
-    return total + (isNaN(cenaBroj) ? 0 : cenaBroj);
-  }, 0);
+  const totalCena = wishList.reduce((total, item) => total + item.cena, 0);
 
   const handlePayment = () => {
     alert('Platili ste!');
@@ -29,7 +27,7 @@ const Placanje = ({ wishList, clearWishList }) => {
                 <img src={item.image} alt={item.proizvod} />
                 
                   <p>{item.proizvod}</p>
-                  <p>{item.cena}</p>
+                  <p>{formatPrice(item.cena)}</p>
                 
               </li>
             ))}
@@ -38,7 +36,7 @@ const Placanje = ({ wishList, clearWishList }) => {
     
 
       <div className="korpa-desno">
-        <h2>Ukupno za plaćanje: <span>{totalCena}</span> din</h2>
+        <h2>Ukupno za plaćanje: <span>{formatPrice(totalCena)}</span></h2>
         <button onClick={handlePayment}>Plati</button>
       </div>
     </div>

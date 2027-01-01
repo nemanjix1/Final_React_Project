@@ -3,6 +3,7 @@ import './HeroSection.scss';
 import HeroSectionSlide from '../HeroSectionSlide/HeroSectionSlide';
 import SlideData from '../../data/slideData'
 import useSlider from '../../hooks/useSlider';
+import SliderArrow from '../SliderArrow/SliderArrow'
 const HeroSection = () => {
   const { currentIndex, goToPrevious, goToNext, goToIndex } = useSlider(SlideData.length);
 
@@ -10,17 +11,19 @@ const HeroSection = () => {
     <div className="hero-container">
       <div className="heroSection">
         <div className="firstherosectionrow">
-          <button type="button"
-                  onClick={goToPrevious}
-                  aria-label="prethodni slad">
-            <i className="fas fa-arrow-left" ></i>
-          </button>
-          <HeroSectionSlide slide={SlideData[currentIndex]} />
-          <button type="button"
-                  onClick={goToNext}
-                  aria-label="Sledeci slad">
-            <i className="fas fa-arrow-right"></i>
-          </button>
+          <SliderArrow direction="left" onClick={goToPrevious} ariaLabel="Prethodni slajd" size="large"/>
+         <div className="slides-container">
+          {SlideData.map((slide,index)=>{
+          const isActive=index===currentIndex
+          return(
+             <HeroSectionSlide key={slide.naslov}
+              slide={slide}
+              isActive={isActive} />
+          );
+         })}
+         </div>
+         
+          <SliderArrow direction="right" onClick={goToNext} ariaLabel="Sledeci slajd" size="large"/>
         </div>
 
         <div className="circles">

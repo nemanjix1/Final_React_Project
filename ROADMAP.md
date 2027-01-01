@@ -1,6 +1,7 @@
 BookDreams — plan razvoja i učenja
 Cilj je funkcionalna internet knjižara sa sopstvenim katalogom i klubom čitalaca. Prvo završavam kupovinu od pretrage do potvrde porudžbine. Zatim biram dodatke koji donose najviše koristi čitaocima.
 Kako koristim plan
+- [Funkcionalnosti i ideje](FEATURES.md) povezuju korisničke ciljeve, prioritete, preduslove i tehnologije sa fazama. [Rečnik podataka](DATA_DICTIONARY.md) prati izvore podataka i predloge za backend.
 - Počinjem od faze 0. Radim jednu stavku, proveravam rezultat i objašnjavam ga svojim rečima. Menjam - [ ] u - [x] tek posle provere. Prazno polje može označavati i postojeći kod koji tek treba proveriti.
 - Redosled je predlog. Ako nešto već funkcioniše, zadržavam to i dodajem proveru. Kroz svaku fazu radim male izmene, pregled diff-a, odgovarajuće testove i jasne Git commit poruke.
 - Projekat počinje u Reactu i SCSS-u. Za backend planiram Django, Django REST Framework i PostgreSQL u modularnom monolitu. Tehnologije uvodim kada mogu da objasnim problem koji rešavaju.

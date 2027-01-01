@@ -1,0 +1,11 @@
+@use './variables';
+@mixin mobile{
+    @media(max-width: variables.$breakpoint-mobile){
+        @content
+    }
+};
+@mixin reduced-motion{
+    @media(prefers-reduced-motion:reduce){
+        @content
+    }
+};

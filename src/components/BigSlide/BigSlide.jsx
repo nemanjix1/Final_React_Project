@@ -1,29 +1,29 @@
 // BigSlide.jsx
-import React, { useState } from 'react'
 import Book from '../Book/Book'
 import './BigSlide.scss'
 import useScreenType from '../../hooks/useScreenType'
+import useSlider from '../../hooks/useSlider'
+import SliderArrow from '../SliderArrow/SliderArrow'
+  const booksPerScreen={
+    smallMobile: 1,
+    mobile:2,
+    tablet:3,
+    smallDesktop:4,
+    desktop:5,
+    largeDesktop:6
 
-
+  };
 const BigSlide = ({ items, title, addToWishList }) => {
-  const [currInd, setCurrInd] = useState(0)
-  const screenType=useScreenType()
-  
 
-  const maxVisibleBooks=screenType==='mobile' ? 1 : screenType==='tablet' ? 2 : 3;
+  const screenType=useScreenType()
+  const {currentIndex, goToPrevious, goToNext}=useSlider(items.length)
+
+  const maxVisibleBooks=booksPerScreen[screenType] ?? 1;
   const visibleBooksCount=Math.min(maxVisibleBooks, items.length);
   const showArrows=items.length>visibleBooksCount;
   const offset=visibleBooksCount===3?1:0;
-  const prevSlide = () => {
-    setCurrInd(prev => (prev === 0 ? items.length - 1 : prev - 1))
-  }
-
-  const nextSlide = () => {
-    setCurrInd(prev => (prev === items.length - 1 ? 0 : prev + 1))
-  }
-
   const modIndex = (index) => (index + items.length) % items.length
-  const visibleIndexes=Array.from({length: visibleBooksCount}, (_, index)=>modIndex(currInd+index-offset))
+  const visibleIndexes=Array.from({length: visibleBooksCount}, (_, index)=>modIndex(currentIndex+index-offset))
   if(items.length===0){
     return null
   }
@@ -32,7 +32,7 @@ const BigSlide = ({ items, title, addToWishList }) => {
     <div className="bigslide">
       <h3>{title}</h3>
       <div className="content">
-        {showArrows && <i className="fas fa-arrow-left" onClick={prevSlide}></i>}
+        {showArrows && <SliderArrow direction="left" onClick={goToPrevious} ariaLabel="Prethodni proizvod"/>}
         {visibleIndexes.map(index=> (
           <Book key={items[index].id} 
           book={items[index]} 
@@ -40,7 +40,7 @@ const BigSlide = ({ items, title, addToWishList }) => {
           />
         ))
       }
-        {showArrows && <i className="fas fa-arrow-right" onClick={nextSlide}></i>}
+        {showArrows && <SliderArrow direction="right" onClick={goToNext} ariaLabel="Sledeci proizvood"/>}
       </div>
     </div>
   )

@@ -1,6 +1,7 @@
 import React from 'react'
 import {Link} from 'react-router-dom'
 import './Book.scss'
+import formatPrice from '../../utils/formatPrice'
 
 const Book = ({book, addToWishList}) => {
   return (
@@ -8,7 +9,7 @@ const Book = ({book, addToWishList}) => {
   <div className="book">
     <img src={book.image} alt={book.proizvod} />
     <h4>{book.proizvod}</h4>
-    <p>{book.cena} RSD</p>
+    <p>{formatPrice(book.cena)}</p>
     
   </div>
 </Link>

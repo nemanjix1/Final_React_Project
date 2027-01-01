@@ -6,11 +6,11 @@ import './HeroSectionSlide.scss'
 
 
 
-const HeroSectionSlide = ({slide}) => {
+const HeroSectionSlide = ({slide, isActive}) => {
   return (
-    <div className="herosectionslide">
+    <div className={`herosectionslide ${isActive ? "active":""}`}>
       
-       <img style={{objectPosition: slide.objectPosition}}
+       <img style={{objectPosition: slide.objectPosition, objectFit: slide.objectFit}}
             src={slide.image}
             alt={slide.alt} />
       <div className='content1'>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ProductPages.scss';
 import EmptyState from '../../components/EmptyState/EmptyState';
+import formatPrice from '../../utils/formatPrice';
 const ProductPages = ({ title = '', items = [], itemsPerPage = 8 }) => {
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -26,7 +27,7 @@ const ProductPages = ({ title = '', items = [], itemsPerPage = 8 }) => {
             <div className="knjiga-proizvod">
               <img src={knjiga.image} alt={knjiga.proizvod} />
               <h3>{knjiga.proizvod}</h3>
-              <p>{knjiga.cena}</p>
+              <p>{formatPrice(knjiga.cena)}</p>
             </div>
           </Link>
         ))}

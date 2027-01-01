@@ -3,6 +3,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import '../stylespages/KorpaZelja.scss'
+import formatPrice from '../utils/formatPrice'
 
 const KorpaZelja = ({ wishList, removeFromWishList }) => {
   return (
@@ -20,7 +21,7 @@ const KorpaZelja = ({ wishList, removeFromWishList }) => {
               <div key={item.id} className='korpa-product' >
                 <img src={item.image} alt={item.book} />
                 <p>{item.proizvod}</p>
-                <p>{item.cena}</p>
+                <p>{formatPrice(item.cena)}</p>
                 
                 <button onClick={() => removeFromWishList(item.id)} className='dugmezabrisanje'>x</button>
               </div>
