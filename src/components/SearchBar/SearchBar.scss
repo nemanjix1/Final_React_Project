@@ -1,35 +1,34 @@
-.searchBar{
-    width:350px;
-    position:relative;
-    
-    border-radius:1px;
-    .search{
-        width:100%;
-        padding:20px;
-        font-size: 16px;
-        padding:10px;
-      
-        
-    
-     
-       
-    }
-       i{
-        
-        position:absolute;
-        right:0;
-        top:50%;
-        transform: translateY(-50%);
-        font-size: 18px;
-        color:#888;
-           
-        }
-    
-}
+@use '../../styles/mixins';
 
-@media(max-width:1000px){
-    .searchBar{
-         width:200px;   
+.searchBar {
+    width: 100%;
+
+
+
+    .search {
+        width: 100%;
+        font-size: 1rem;
+        padding: var(--space-sm);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--color-text-muted);
+        transition: border-color 0.2s ease, outline-color 0.2s ease;
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+
+        &:focus {
+            border-color: var(--color-focus);
+            outline-color: var(--color-focus);
+
+        }
+
+        @include mixins.reduced-motion {
+
+            transition: none;
+
+        }
     }
-  
+
+
+
+
 }

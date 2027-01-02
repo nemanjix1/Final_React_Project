@@ -39,3 +39,7 @@ const useSlider=(totalItems)=>{
 
 
 export default useSlider
+
+
+
+

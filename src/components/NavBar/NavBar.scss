@@ -1,52 +1,56 @@
+@use '../../styles/mixins';
 .navbar {
   width: 100%;
   padding: 20px;
   margin-bottom:20px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "logo search registration wishlist"
+                          "menu menu menu menu";
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  .navbar-logo{
+      grid-area:logo;
+  }
+  .searchBar{
+    grid-area: search;
+  }
+  .registration{
+    grid-area:registration
+  }
+  .wishlistCart{
+    grid-area:wishlist
+  }
+  .hamburger-container{
+    grid-area:menu
+  }
  
-
-  .firstRow {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .secondRow {
-    width: 100%;
-    padding: 20px 0;
-  }
 }
 
 @media (max-width: 1024px) {
   .navbar {
+    grid-template-columns:auto 1fr auto;
+    grid-template-areas:"registration . wishlist"
+                        "logo search menu";
+
+
     padding: 0;
     border: none;
    // height: auto;
     gap: 0;
 
-    .firstRow {
-      padding: 10px 20px;
-      border-bottom: 1px solid green;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .secondRow {
-    width:100%;
-    padding-inline:20px;
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
     
-      
-      gap: 10px;
-      padding: 10px 0;
-    }
   }
 }
+
+@include mixins.mobile{
+  .navbar{
+     grid-template-columns:1fr 1fr;
+     grid-template-areas:"registration wishlist"
+                      "logo menu"
+                      "search search";
+}
+
+  }
+ 

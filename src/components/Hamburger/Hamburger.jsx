@@ -12,19 +12,33 @@ const Hamburger = () => {
     }
   return (
     <div className="hamburger-container">
-      <div className={`hamburger ${isOpen ? "active" : ""}`} onClick={toggleMenu}>
-            <div className="hamburgerLine"></div>
-            <div className="hamburgerLine" ></div>
-            <div className="hamburgerLine" ></div>
-          </div>
-          <ul className={`menu ${isOpen ? "open" : ""}`}>
-               <Link to='/'> <li onClick= {closeMenu}>Naslovna</li></Link>
-               <Link to='/knjige'><li onClick= {closeMenu}>knjige</li></Link>
-                <Link to='/mangepokloni'><li onClick= {closeMenu}>Mange/pokloni</li></Link>
-                <Link to='/preporuke'><li onClick= {closeMenu}>Preporuke</li></Link>
-                <Link to='/klubcitalaca'><li onClick= {closeMenu}>Klub citalaca</li></Link>
-               <Link to='/dogadjaji'><li onClick= {closeMenu}>Dogadjaji</li></Link> 
+      <button type="button"
+              aria-label="otvaranje hamburger menija"
+              aria-expanded={isOpen} 
+             className="hamburger" onClick={toggleMenu}>
+            <span className="hamburgerLine"></span>
+            <span className="hamburgerLine" ></span>
+            <span className="hamburgerLine" ></span>
+          </button>
+          <nav className={`menu ${isOpen ? "open" : ""}`}>
+            <button type="button"
+                    aria-label="zatvaranje hamburger menija"
+                    className="close-menu"
+                    onClick={closeMenu}>
+                      x
+
+            </button>
+
+             <ul>
+                <li><Link to='/' onClick= {closeMenu}>Naslovna</Link></li>
+                <li><Link to='/knjige' onClick= {closeMenu}>knjige</Link></li>
+                <li><Link to='/mangepokloni' onClick= {closeMenu}>Mange/pokloni</Link></li>
+                <li><Link to='/preporuke' onClick= {closeMenu}>Preporuke</Link></li>
+                <li><Link to='/klubcitalaca' onClick= {closeMenu}>Klub citalaca</Link></li>
+                <li><Link to='/dogadjaji' onClick= {closeMenu}>Dogadjaji</Link> </li>
             </ul>
+          </nav>
+         
     </div>
   
   )

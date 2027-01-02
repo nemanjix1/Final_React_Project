@@ -2,6 +2,8 @@
 
 ## Nastavak sesije
 
+**02.01.2027. · Faza 2** — [aktivan zadatak UI-02](docs/TASKS.md). Nemanja je tačno rasporedio desktop u dva reda, ali je napisao grid-templates-area. Pomoć je ispravka naziva svojstva i predlog naziva oblasti. Sledeći pokušaj je tablet u razgovoru. Ponavljanje 03.01. bez šablona, uključujući pravougaone oblasti i gap. Odložena provera otvorena.
+
 **Faza 0 · 27.12.2026.** Nemanja piše sav kod. Samostalno je povezao [Menu i useToggle](vezbe/0.4A-useToggle/README.md). Privremeno 9/10, jedan bod manje za sintaksu zbog znaka | ispred const. Mentor je u memoriji bez tog znaka proverio početni prikaz i tri klika u jsdom. Odložena provera ostaje otvorena.
 
 **Nastavak · 30.12.2026.** [Aktivan zadatak UI-01](docs/TASKS.md) · [Stanje koda i dokazi](docs/PROGRESS.md). Nemanja je povezao useSlider sa BigSlide, predvideo ponašanje strelica na 768 i 769 px i primenio mapu veličina. Za namespace je dobio smernicu, a za poziv mixina tačan zapis na zahtev. Poslednja ocena za refaktorisanje je 9/10 uz pomoć. Odložena provera 31.12. na drugom primeru treba da obuhvati samostalan poziv mixina sa @content.

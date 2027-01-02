@@ -1,6 +1,8 @@
-# Stanje aplikacije · 30.12.2026.
+# Stanje aplikacije · 02.01.2027.
 
-**Nastavak rada** — [UI-01 u TASKS](TASKS.md). [Mentorska evidencija](../PROGRESS.md) čuva stepen pomoći i ponavljanja.
+**Nastavak rada** — [UI-02 u TASKS](TASKS.md). [Mentorska evidencija](../PROGRESS.md) čuva stepen pomoći i ponavljanja.
+
+Pregled NavBar.jsx potvrđuje tri grane preko useScreenType. Grid je predlog. Snimci pokazuju X na 768 px i prelamanje naslova na 501 px. Cene su brojevi, formatPrice se koristi u pet komponenti. Izolovano renderovanje plaćanja za praznu korpu, nulu i zbir 3.100 RSD je provereno. Nema novog rezultata celog test paketa.
 
 ## Potvrđeno
 
