@@ -20,10 +20,12 @@
     grid-area:registration
   }
   .wishlistCart{
-    grid-area:wishlist
+    grid-area:wishlist;
+    justify-content: flex-end;
   }
   .hamburger-container{
-    grid-area:menu
+    grid-area:menu;
+    border:none;
   }
  
 }
@@ -39,6 +41,8 @@
     border: none;
    // height: auto;
     gap: 0;
+   
+  
 
     
   }
@@ -50,6 +54,7 @@
      grid-template-areas:"registration wishlist"
                       "logo menu"
                       "search search";
+    
 }
 
   }
